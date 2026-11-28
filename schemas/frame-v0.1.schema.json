@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpatialCap raw field frame v0.1",
+  "description": "Proposed interchange; counts not capacitance units. Array length/order must match session manifest; host checks cross-record invariants.",
+  "type": "object",
+  "required": [
+    "version",
+    "seq",
+    "t_us",
+    "raw",
+    "valid",
+    "dropped_total"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "t_us": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "raw": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 14,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      }
+    },
+    "valid": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 14,
+      "items": {
+        "type": "boolean"
+      }
+    },
+    "scan_span_us": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dropped_total": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

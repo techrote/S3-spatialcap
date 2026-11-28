@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.1",
+  "geometry_id": "FIELD-7-70mm",
+  "units": "mm",
+  "coordinate_system": "right-handed x east y north z up",
+  "status": "proposed_not_measured",
+  "electrode_diameter_mm": 40,
+  "electrodes": [
+    {
+      "id": "E0",
+      "gpio": 4,
+      "position_mm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "E1",
+      "gpio": 5,
+      "position_mm": [
+        70,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "E2",
+      "gpio": 6,
+      "position_mm": [
+        35,
+        60.622,
+        0
+      ]
+    },
+    {
+      "id": "E3",
+      "gpio": 7,
+      "position_mm": [
+        -35,
+        60.622,
+        0
+      ]
+    },
+    {
+      "id": "E4",
+      "gpio": 8,
+      "position_mm": [
+        -70,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "E5",
+      "gpio": 9,
+      "position_mm": [
+        -35,
+        -60.622,
+        0
+      ]
+    },
+    {
+      "id": "E6",
+      "gpio": 10,
+      "position_mm": [
+        35,
+        -60.622,
+        0
+      ]
+    }
+  ],
+  "shield_gpio": null,
+  "series_resistor_ohms": 510,
+  "board_pinout_verified": false
+}

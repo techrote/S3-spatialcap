@@ -1,0 +1,10 @@
+build/
+sdkconfig
+sdkconfig.old
+__pycache__/
+.venv/
+*.pyc
+*.elf
+*.bin
+*.log
+.local/
