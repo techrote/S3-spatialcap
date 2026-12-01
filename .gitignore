@@ -19,3 +19,6 @@ pip-*/
 .env
 .env.*
 
+
+# Preserve the resolved native MIDI dependency graph from a verified target build.
+!firmware/usb_midi/dependencies.lock

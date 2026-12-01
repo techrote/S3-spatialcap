@@ -56,7 +56,7 @@ python -m spatialcap evaluate artifacts/research
 | Specimen | Purpose | Transport and evidence |
 | --- | --- | --- |
 | [Native acquisition](firmware/acquisition/README.md) | FIELD-1, FIELD-7 and unshielded FIELD-13 raw capture | UART0 at 921600 baud; separate FIELD-7 USB Serial/JTAG profile; four cross-builds qualified |
-| [Native USB MIDI](firmware/usb_midi/README.md) | FIELD-7 direct-vector MPE, explicit empty-field calibration | MIDI-only USB OTG plus independent UART raw recording; target build status in the qualification report |
+| [Native USB MIDI](firmware/usb_midi/README.md) | FIELD-7 direct-vector MPE, explicit empty-field calibration | MIDI-only USB OTG plus independent UART raw recording; cross-build qualified; USB enumeration/timing NOT RUN |
 | [Portable C control](firmware/control/README.md) | Features, one-euro filtering and presence | Bounded no-heap C99 core with host parity tests |
 
 ESP-IDF is pinned to **v5.5.2**; native MIDI pins `esp_tinyusb` **2.0.1**. Static queues separate acquisition, logging and control, with timestamps and explicit losses. Requested periods are engineering inputs, not measured sample rates. CI checks actual Kconfig, source identity and Xtensa ELF output and retains binaries as artifacts. No firmware has been physically flashed in this mission.
@@ -81,7 +81,7 @@ node host/web/test.mjs
 python tools/qualify_host.py --out artifacts/host-witness
 ```
 
-The host witness generates raw data, derived controls, six WAVs and an MPE MIDI file. GitHub Actions qualifies Linux and Windows host paths, four acquisition profiles, native USB MIDI, and Chromium/Firefox UI and AudioWorklet behavior. Read each job's result at its recorded source revision; a green build never implies hardware qualification.
+The host witness generates raw data, derived controls, six WAVs and an MPE MIDI file. All eight jobs in [the integrated CI run](https://github.com/techrote/S3-spatialcap/actions/runs/46552489864) passed: Linux and Windows host paths, four acquisition profiles, native USB MIDI, and Chromium/Firefox UI and AudioWorklet behavior. Read each job's result at its recorded source revision; a green build never implies hardware qualification.
 
 ## Research map
 

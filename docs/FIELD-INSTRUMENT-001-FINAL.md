@@ -14,7 +14,26 @@ Browser and Python model/DSP implementations are deliberately separate. The [adj
 
 ## Qualification
 
-The final integrated record is [qualification.json](../evidence/renaissance-001/qualification.json). Checkpoints remain source-specific:
+**All eight jobs in [run 46552489864](https://github.com/techrote/S3-spatialcap/actions/runs/46552489864) passed** for published implementation `9faa97fac839a6e8d52cfed625c9d2e74d98a35f`, tree `400dc707fef1b144b7cbeb6c44a6cc6d86378456`. That tree exactly matches locally tested commit `99997999fb864646187cf3daa9252cd1586502b0`. The [qualification record](../evidence/renaissance-001/qualification.json) retains job IDs, source identities, hashes and effective configuration.
+
+| Gate | Verified result |
+| --- | --- |
+| Local integrated Python | 278 passed; no skips |
+| Hosted Linux Python | 278 passed |
+| Hosted Windows Python | 277 passed; one platform-specific sanitizer gate skipped; it passed on Linux |
+| Browser core | 17 checks passed |
+| Chromium 141.0.7390.37 | UI, AudioWorklet, capture/replay, tamper rejection and mobile checks passed |
+| Firefox 142.0.1 | Same checks passed using the virtual PulseAudio sink |
+| FIELD-1 UART | ESP32-S3 cross-build passed; application binary 172,336 bytes |
+| FIELD-7 UART | ESP32-S3 cross-build passed; application binary 172,352 bytes |
+| FIELD-13 UART | ESP32-S3 cross-build passed; application binary 172,352 bytes |
+| FIELD-7 USB Serial/JTAG | ESP32-S3 cross-build passed; application binary 172,032 bytes |
+| Native USB MIDI | ESP32-S3 cross-build passed; application binary 222,416 bytes |
+| End-to-end host witness | 300 synthetic raw frames, six finite nonzero stereo WAVs and 667 MIDI events |
+
+All eight artifact ZIPs passed integrity and published-SHA256 checks. The raw browser capture hash was also verified. The source-controlled native dependency lock preserves the component graph actually compiled: ESP-IDF 5.5.2, esp_tinyusb 2.0.1 and tinyusb 0.21.0~6. The [host witness](../evidence/renaissance-001/host-witness.json) records audio/MIDI hashes and the final research aggregate comes from this published-source CI run.
+
+Earlier checkpoints remain source-specific:
 
 - [Run 46549315140](https://github.com/techrote/S3-spatialcap/actions/runs/46549315140): Linux/Windows host and four acquisition profiles passed at `c632ca6a8f84bd675cbfdd65b2c0fb0facbd2a4d`.
 - [Run 46550721612](https://github.com/techrote/S3-spatialcap/actions/runs/46550721612): host, four acquisition profiles and native MIDI passed at `a04fc98c4b224318c55135e286ba19c9a6a9324f`. Native MIDI binary: 222,176 bytes at that revision.

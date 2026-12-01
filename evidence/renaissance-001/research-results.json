@@ -2,10 +2,10 @@
   "version": "1.0",
   "mission": "FIELD-INSTRUMENT-RENAISSANCE-001",
   "evidence_class": "synthetic",
-  "source_sha": "10b931ca2528f20a2afeba148c0f9f3a526e37fc",
+  "source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
   "seed": 20261201,
-  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
-  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "numpy": "2.4.6",
   "quick": false,
   "inference": {
     "seed": 20261201,
@@ -25,8 +25,8 @@
           "accepted_xy_error_p50_model_mm": 45.53952558053652,
           "confidence_p50": 1.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 68.59100000000001,
-          "host_runtime_p95_us": 185.47249999999997,
+          "host_runtime_p50_us": 80.695,
+          "host_runtime_p95_us": 111.01824999999998,
           "reasons": {
             "electrode_centroid_not_hand_XYZ": 64
           },
@@ -41,8 +41,8 @@
           "accepted_xy_error_p50_model_mm": 4.787797126172724,
           "confidence_p50": 0.9160700838682465,
           "residual_p50": 0.06731733123105393,
-          "host_runtime_p50_us": 71.3755,
-          "host_runtime_p95_us": 127.82139999999981,
+          "host_runtime_p50_us": 69.2885,
+          "host_runtime_p95_us": 95.81239999999994,
           "reasons": {
             "ok": 63,
             "ambiguous_calibration": 1
@@ -53,13 +53,13 @@
           "samples": 64,
           "accepted": 60,
           "coverage": 0.9375,
-          "accepted_error_p50_model_mm": 21.431757313386637,
+          "accepted_error_p50_model_mm": 21.43175731338664,
           "accepted_error_p95_model_mm": 51.513064851765066,
           "accepted_xy_error_p50_model_mm": 19.81791181278959,
           "confidence_p50": 0.8974185684448379,
           "residual_p50": 0.06731733123105393,
-          "host_runtime_p50_us": 56.828500000000005,
-          "host_runtime_p95_us": 82.52635,
+          "host_runtime_p50_us": 56.314,
+          "host_runtime_p95_us": 77.06235,
           "reasons": {
             "ok": 60,
             "coordinate_extrapolation": 3,
@@ -76,8 +76,8 @@
           "accepted_xy_error_p50_model_mm": 0.6008731290075633,
           "confidence_p50": 0.9882019087932975,
           "residual_p50": 0.005201028070645805,
-          "host_runtime_p50_us": 7619.0575,
-          "host_runtime_p95_us": 12294.259549999997,
+          "host_runtime_p50_us": 6344.5295,
+          "host_runtime_p95_us": 11286.106799999996,
           "reasons": {
             "model_candidate": 64
           },
@@ -92,8 +92,8 @@
           "accepted_xy_error_p50_model_mm": 0.9311672246962832,
           "confidence_p50": 0.9699708874415929,
           "residual_p50": 0.004375716170105702,
-          "host_runtime_p50_us": 11029.9875,
-          "host_runtime_p95_us": 16738.992599999994,
+          "host_runtime_p50_us": 8002.8835,
+          "host_runtime_p95_us": 10043.61425,
           "reasons": {
             "model_candidate": 64
           },
@@ -108,8 +108,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.9902102556905725,
           "residual_p50": 0.05120801504819948,
-          "host_runtime_p50_us": 18.998,
-          "host_runtime_p95_us": 47.53319999999999,
+          "host_runtime_p50_us": 18.23,
+          "host_runtime_p95_us": 26.148199999999996,
           "reasons": {
             "nonphysical_control_axes": 64
           },
@@ -126,8 +126,8 @@
           "accepted_xy_error_p50_model_mm": 45.44383769223542,
           "confidence_p50": 1.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 66.798,
-          "host_runtime_p95_us": 115.086,
+          "host_runtime_p50_us": 64.299,
+          "host_runtime_p95_us": 86.01229999999997,
           "reasons": {
             "electrode_centroid_not_hand_XYZ": 64
           },
@@ -142,8 +142,8 @@
           "accepted_xy_error_p50_model_mm": 11.957292318631627,
           "confidence_p50": 0.9099950895411799,
           "residual_p50": 0.0932861214142052,
-          "host_runtime_p50_us": 69.65299999999999,
-          "host_runtime_p95_us": 100.46644999999997,
+          "host_runtime_p50_us": 68.9,
+          "host_runtime_p95_us": 85.44189999999999,
           "reasons": {
             "ok": 62,
             "outside_calibration": 1,
@@ -155,13 +155,13 @@
           "samples": 64,
           "accepted": 47,
           "coverage": 0.734375,
-          "accepted_error_p50_model_mm": 47.59512233841985,
+          "accepted_error_p50_model_mm": 47.595122338419856,
           "accepted_error_p95_model_mm": 77.35287620285752,
-          "accepted_xy_error_p50_model_mm": 17.96334126685781,
+          "accepted_xy_error_p50_model_mm": 17.963341266857814,
           "confidence_p50": 0.8921163567479959,
           "residual_p50": 0.0932861214142052,
-          "host_runtime_p50_us": 58.170500000000004,
-          "host_runtime_p95_us": 103.2375,
+          "host_runtime_p50_us": 56.1425,
+          "host_runtime_p95_us": 102.51689999999998,
           "reasons": {
             "ok": 47,
             "coordinate_extrapolation": 15,
@@ -179,8 +179,8 @@
           "accepted_xy_error_p50_model_mm": 11.117609764439887,
           "confidence_p50": 0.8684117272690298,
           "residual_p50": 0.054369133607356415,
-          "host_runtime_p50_us": 8435.0895,
-          "host_runtime_p95_us": 19230.093799999988,
+          "host_runtime_p50_us": 7216.704,
+          "host_runtime_p95_us": 11205.689949999993,
           "reasons": {
             "optimizer_not_converged": 1,
             "model_candidate": 61,
@@ -197,8 +197,8 @@
           "accepted_xy_error_p50_model_mm": 0.6475041172715771,
           "confidence_p50": 0.975732092166216,
           "residual_p50": 0.0032411354626749192,
-          "host_runtime_p50_us": 9100.360499999999,
-          "host_runtime_p95_us": 15555.2466,
+          "host_runtime_p50_us": 8028.3235,
+          "host_runtime_p95_us": 12388.026199999998,
           "reasons": {
             "model_candidate": 64
           },
@@ -213,8 +213,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.9904540130183148,
           "residual_p50": 0.05055877490924378,
-          "host_runtime_p50_us": 18.718,
-          "host_runtime_p95_us": 24.70789999999998,
+          "host_runtime_p50_us": 18.152,
+          "host_runtime_p95_us": 22.636549999999986,
           "reasons": {
             "nonphysical_control_axes": 64
           },
@@ -231,8 +231,8 @@
           "accepted_xy_error_p50_model_mm": 47.00149865525243,
           "confidence_p50": 1.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 67.6495,
-          "host_runtime_p95_us": 107.3455,
+          "host_runtime_p50_us": 65.33699999999999,
+          "host_runtime_p95_us": 95.21409999999997,
           "reasons": {
             "electrode_centroid_not_hand_XYZ": 64
           },
@@ -247,8 +247,8 @@
           "accepted_xy_error_p50_model_mm": 11.97425290644328,
           "confidence_p50": 0.912833705643145,
           "residual_p50": 0.10789114633662417,
-          "host_runtime_p50_us": 71.811,
-          "host_runtime_p95_us": 94.23434999999999,
+          "host_runtime_p50_us": 70.44,
+          "host_runtime_p95_us": 87.14704999999998,
           "reasons": {
             "ok": 64
           },
@@ -259,12 +259,12 @@
           "accepted": 52,
           "coverage": 0.8125,
           "accepted_error_p50_model_mm": 40.81344906540265,
-          "accepted_error_p95_model_mm": 55.78070025354149,
-          "accepted_xy_error_p50_model_mm": 16.121779892003726,
+          "accepted_error_p95_model_mm": 55.780700253541504,
+          "accepted_xy_error_p50_model_mm": 16.12177989200373,
           "confidence_p50": 0.8873836022212461,
           "residual_p50": 0.10789114633662417,
-          "host_runtime_p50_us": 59.428,
-          "host_runtime_p95_us": 103.34989999999995,
+          "host_runtime_p50_us": 57.861000000000004,
+          "host_runtime_p95_us": 70.9575,
           "reasons": {
             "ok": 52,
             "coordinate_extrapolation": 12
@@ -280,8 +280,8 @@
           "accepted_xy_error_p50_model_mm": 12.464303689433923,
           "confidence_p50": 0.9063069343504918,
           "residual_p50": 0.04039077297988158,
-          "host_runtime_p50_us": 7983.69,
-          "host_runtime_p95_us": 11350.534150000001,
+          "host_runtime_p50_us": 6980.941000000001,
+          "host_runtime_p95_us": 10345.812449999996,
           "reasons": {
             "model_candidate": 64
           },
@@ -296,8 +296,8 @@
           "accepted_xy_error_p50_model_mm": 1.9246729358282089,
           "confidence_p50": 0.950999694179278,
           "residual_p50": 0.006598019320588317,
-          "host_runtime_p50_us": 8499.009,
-          "host_runtime_p95_us": 14520.620649999992,
+          "host_runtime_p50_us": 7980.9335,
+          "host_runtime_p95_us": 13501.7384,
           "reasons": {
             "model_candidate": 64
           },
@@ -312,8 +312,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.9922165210133458,
           "residual_p50": 0.045638825557591356,
-          "host_runtime_p50_us": 18.953,
-          "host_runtime_p95_us": 36.51179999999993,
+          "host_runtime_p50_us": 18.097,
+          "host_runtime_p95_us": 24.74919999999999,
           "reasons": {
             "nonphysical_control_axes": 64
           },
@@ -330,8 +330,8 @@
           "accepted_xy_error_p50_model_mm": 45.95171560087475,
           "confidence_p50": 1.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 65.63149999999999,
-          "host_runtime_p95_us": 99.01769999999999,
+          "host_runtime_p50_us": 64.286,
+          "host_runtime_p95_us": 83.30969999999999,
           "reasons": {
             "electrode_centroid_not_hand_XYZ": 64
           },
@@ -346,8 +346,8 @@
           "accepted_xy_error_p50_model_mm": 6.978327620081788,
           "confidence_p50": 0.9137558298172941,
           "residual_p50": 0.06357440583479533,
-          "host_runtime_p50_us": 71.79050000000001,
-          "host_runtime_p95_us": 98.93185,
+          "host_runtime_p50_us": 70.8205,
+          "host_runtime_p95_us": 85.378,
           "reasons": {
             "ok": 64
           },
@@ -357,13 +357,13 @@
           "samples": 64,
           "accepted": 56,
           "coverage": 0.875,
-          "accepted_error_p50_model_mm": 22.46534214635262,
-          "accepted_error_p95_model_mm": 53.700431760366655,
+          "accepted_error_p50_model_mm": 22.465342146352622,
+          "accepted_error_p95_model_mm": 53.70043176036666,
           "accepted_xy_error_p50_model_mm": 19.17963278459542,
           "confidence_p50": 0.8986417631947861,
           "residual_p50": 0.06357440583479533,
-          "host_runtime_p50_us": 57.66,
-          "host_runtime_p95_us": 85.24699999999996,
+          "host_runtime_p50_us": 57.3005,
+          "host_runtime_p95_us": 90.10834999999989,
           "reasons": {
             "ok": 56,
             "coordinate_extrapolation": 8
@@ -379,8 +379,8 @@
           "accepted_xy_error_p50_model_mm": 3.4613091011594594,
           "confidence_p50": 0.9505272591673619,
           "residual_p50": 0.01670607446704213,
-          "host_runtime_p50_us": 8001.982,
-          "host_runtime_p95_us": 14237.454899999993,
+          "host_runtime_p50_us": 6700.599,
+          "host_runtime_p95_us": 8773.60145,
           "reasons": {
             "model_candidate": 64
           },
@@ -395,8 +395,8 @@
           "accepted_xy_error_p50_model_mm": 3.8942074719157347,
           "confidence_p50": 0.9082349928966693,
           "residual_p50": 0.01037459854416105,
-          "host_runtime_p50_us": 8415.0095,
-          "host_runtime_p95_us": 12091.936649999996,
+          "host_runtime_p50_us": 8046.2255000000005,
+          "host_runtime_p95_us": 10577.416299999999,
           "reasons": {
             "model_candidate": 64
           },
@@ -411,8 +411,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.9889466716686246,
           "residual_p50": 0.05440852695782929,
-          "host_runtime_p50_us": 18.7825,
-          "host_runtime_p95_us": 35.97299999999992,
+          "host_runtime_p50_us": 18.212,
+          "host_runtime_p95_us": 23.314899999999987,
           "reasons": {
             "nonphysical_control_axes": 64
           },
@@ -429,8 +429,8 @@
           "accepted_xy_error_p50_model_mm": 48.57767557675653,
           "confidence_p50": 0.8571428571428571,
           "residual_p50": null,
-          "host_runtime_p50_us": 64.6605,
-          "host_runtime_p95_us": 97.73949999999999,
+          "host_runtime_p50_us": 64.71600000000001,
+          "host_runtime_p95_us": 88.37709999999997,
           "reasons": {
             "electrode_centroid_not_hand_XYZ": 64
           },
@@ -445,8 +445,8 @@
           "accepted_xy_error_p50_model_mm": 5.789713308095513,
           "confidence_p50": 0.7840823113060302,
           "residual_p50": 0.06690461927249589,
-          "host_runtime_p50_us": 69.6925,
-          "host_runtime_p95_us": 103.93594999999996,
+          "host_runtime_p50_us": 69.173,
+          "host_runtime_p95_us": 87.13,
           "reasons": {
             "ok": 63,
             "ambiguous_calibration": 1
@@ -462,8 +462,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 36.4285,
-          "host_runtime_p95_us": 57.90185,
+          "host_runtime_p50_us": 35.798,
+          "host_runtime_p95_us": 55.95934999999999,
           "reasons": {
             "missing_channel": 64
           },
@@ -478,8 +478,8 @@
           "accepted_xy_error_p50_model_mm": 0.7404892743489213,
           "confidence_p50": 0.8442420895712925,
           "residual_p50": 0.004977530459335473,
-          "host_runtime_p50_us": 6793.045,
-          "host_runtime_p95_us": 10609.688250000001,
+          "host_runtime_p50_us": 6428.9495,
+          "host_runtime_p95_us": 10081.482649999996,
           "reasons": {
             "model_candidate": 64
           },
@@ -494,8 +494,8 @@
           "accepted_xy_error_p50_model_mm": 0.9630956570030327,
           "confidence_p50": 0.832858953680075,
           "residual_p50": 0.0037514214677030425,
-          "host_runtime_p50_us": 8924.815999999999,
-          "host_runtime_p95_us": 14163.621499999997,
+          "host_runtime_p50_us": 7969.5115000000005,
+          "host_runtime_p95_us": 9972.0368,
           "reasons": {
             "model_candidate": 64
           },
@@ -510,8 +510,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 8.407499999999999,
-          "host_runtime_p95_us": 8.89285,
+          "host_runtime_p50_us": 8.612,
+          "host_runtime_p95_us": 9.181149999999999,
           "reasons": {
             "missing_channel": 64
           },
@@ -528,8 +528,8 @@
           "accepted_xy_error_p50_model_mm": 248.2297918865233,
           "confidence_p50": 1.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 83.463,
-          "host_runtime_p95_us": 154.4812,
+          "host_runtime_p50_us": 64.736,
+          "host_runtime_p95_us": 81.0175,
           "reasons": {
             "electrode_centroid_not_hand_XYZ": 64
           },
@@ -544,8 +544,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 29.023,
-          "host_runtime_p95_us": 53.03254999999995,
+          "host_runtime_p50_us": 25.964,
+          "host_runtime_p95_us": 29.659,
           "reasons": {
             "outside_calibration_strength": 64
           },
@@ -560,8 +560,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 27.255,
-          "host_runtime_p95_us": 125.02599999999997,
+          "host_runtime_p50_us": 25.813000000000002,
+          "host_runtime_p95_us": 29.53774999999998,
           "reasons": {
             "outside_calibration_strength": 64
           },
@@ -576,8 +576,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": 1.1816614165171664,
-          "host_runtime_p50_us": 18330.551,
-          "host_runtime_p95_us": 29661.84259999999,
+          "host_runtime_p50_us": 17486.025,
+          "host_runtime_p95_us": 18234.18385,
           "reasons": {
             "model_mismatch": 62,
             "optimizer_not_converged": 1,
@@ -594,8 +594,8 @@
           "accepted_xy_error_p50_model_mm": 126.03401633709565,
           "confidence_p50": 0.0,
           "residual_p50": 0.05761390224093611,
-          "host_runtime_p50_us": 22310.1095,
-          "host_runtime_p95_us": 30907.060549999987,
+          "host_runtime_p50_us": 20908.441,
+          "host_runtime_p95_us": 21481.47825,
           "reasons": {
             "optimizer_not_converged": 55,
             "model_candidate": 6,
@@ -612,8 +612,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.9970485631802128,
           "residual_p50": 0.028069870239098675,
-          "host_runtime_p50_us": 18.583,
-          "host_runtime_p95_us": 25.829199999999997,
+          "host_runtime_p50_us": 18.217,
+          "host_runtime_p95_us": 23.425899999999984,
           "reasons": {
             "nonphysical_control_axes": 64
           },
@@ -630,8 +630,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 1.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 64.0645,
-          "host_runtime_p95_us": 121.23874999999994,
+          "host_runtime_p50_us": 63.3995,
+          "host_runtime_p95_us": 82.30424999999998,
           "reasons": {
             "electrode_centroid_not_hand_XYZ": 64
           },
@@ -646,8 +646,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.8646586213824836,
           "residual_p50": 0.21471878676486034,
-          "host_runtime_p50_us": 70.32900000000001,
-          "host_runtime_p95_us": 139.33784999999992,
+          "host_runtime_p50_us": 68.3765,
+          "host_runtime_p95_us": 85.094,
           "reasons": {
             "ok": 64
           },
@@ -662,8 +662,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": 0.21471878676486034,
-          "host_runtime_p50_us": 55.537,
-          "host_runtime_p95_us": 91.81084999999999,
+          "host_runtime_p50_us": 56.233999999999995,
+          "host_runtime_p95_us": 69.36854999999998,
           "reasons": {
             "coordinate_extrapolation": 34,
             "ok": 30
@@ -679,8 +679,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.133031571030439,
           "residual_p50": 0.2443627021935542,
-          "host_runtime_p50_us": 13049.739000000001,
-          "host_runtime_p95_us": 22155.937099999992,
+          "host_runtime_p50_us": 10468.0085,
+          "host_runtime_p95_us": 17093.980799999994,
           "reasons": {
             "model_mismatch": 30,
             "model_candidate": 32,
@@ -697,8 +697,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": 0.09010652272723088,
-          "host_runtime_p50_us": 18214.680500000002,
-          "host_runtime_p95_us": 36402.89154999999,
+          "host_runtime_p50_us": 15541.377,
+          "host_runtime_p95_us": 21110.3691,
           "reasons": {
             "gain_boundary": 10,
             "model_candidate": 28,
@@ -716,8 +716,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.9905699535164327,
           "residual_p50": 0.05025451357665693,
-          "host_runtime_p50_us": 29.563499999999998,
-          "host_runtime_p95_us": 57.46369999999995,
+          "host_runtime_p50_us": 18.07,
+          "host_runtime_p95_us": 22.932399999999987,
           "reasons": {
             "nonphysical_control_axes": 64
           },
@@ -734,8 +734,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 17.1305,
-          "host_runtime_p95_us": 22.51204999999999,
+          "host_runtime_p50_us": 11.871500000000001,
+          "host_runtime_p95_us": 14.43704999999999,
           "reasons": {
             "no_signal": 64
           },
@@ -750,8 +750,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 12.213000000000001,
-          "host_runtime_p95_us": 13.542199999999996,
+          "host_runtime_p50_us": 7.6455,
+          "host_runtime_p95_us": 7.85715,
           "reasons": {
             "no_signal": 64
           },
@@ -766,8 +766,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 12.133,
-          "host_runtime_p95_us": 20.496149999999965,
+          "host_runtime_p50_us": 7.560499999999999,
+          "host_runtime_p95_us": 7.90085,
           "reasons": {
             "no_signal": 64
           },
@@ -782,8 +782,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 12.078,
-          "host_runtime_p95_us": 13.5575,
+          "host_runtime_p50_us": 7.5055,
+          "host_runtime_p95_us": 8.088499999999998,
           "reasons": {
             "no_signal": 64
           },
@@ -798,8 +798,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 12.128,
-          "host_runtime_p95_us": 13.539349999999997,
+          "host_runtime_p50_us": 7.461,
+          "host_runtime_p95_us": 7.627,
           "reasons": {
             "no_signal": 64
           },
@@ -814,8 +814,8 @@
           "accepted_xy_error_p50_model_mm": null,
           "confidence_p50": 0.0,
           "residual_p50": null,
-          "host_runtime_p50_us": 15.052,
-          "host_runtime_p95_us": 18.58484999999999,
+          "host_runtime_p50_us": 9.343,
+          "host_runtime_p95_us": 9.7935,
           "reasons": {
             "no_signal": 64
           },
@@ -4030,6 +4030,11 @@
   },
   "physical_gates": "NOT RUN",
   "disposition": "Draft/HOLD",
-  "original_artifact_sha256": "034640f505ebeafea561b2a3b8ed5e006f4401dcb99f15a478c0e7f4480736d1",
-  "artifact_note": "Full deterministic aggregate report retained from cloud execution. Host runtimes are incidental, not ESP32-S3 benchmarks."
+  "original_artifact_sha256": "a66509b45ad4fdeccce6842464301693e79317cb94b4645d70164bb79d6029f7",
+  "artifact_provenance": {
+    "run_id": 46552489864,
+    "artifact_id": 15441483007,
+    "member": "research/results.json",
+    "source": "GitHub Actions Linux qualification"
+  }
 }

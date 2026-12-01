@@ -1,0 +1,878 @@
+{
+  "version": "1.0",
+  "mission": "FIELD-INSTRUMENT-RENAISSANCE-001",
+  "disposition": "Draft/HOLD",
+  "evidence_class": "cloud-software-qualification",
+  "implementation_source": {
+    "remote_commit": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+    "local_commit": "99997999fb864646187cf3daa9252cd1586502b0",
+    "identical_git_tree": "400dc707fef1b144b7cbeb6c44a6cc6d86378456"
+  },
+  "local_software": {
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "pytest": {
+      "tests": 278,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_s": 8.479,
+      "junit_sha256": "43847e2888319293a4329cf8a3b2af3b8651c1059424a1eee18aeb873713a865"
+    },
+    "browser_core_checks": 17,
+    "host_witness": {
+      "evidence_class": "hosted-software",
+      "source_sha": "99997999fb864646187cf3daa9252cd1586502b0",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "python": "3.12.14",
+      "raw": {
+        "session_id": "synthetic-field7-circle-normal-20261201",
+        "evidence_class": "synthetic",
+        "raw_sha256": "4051f057f5d4b1b6d22512548b919cfae4d80885b03547978d87e984c06748c0",
+        "frames": 300,
+        "duration_device_us": 2990000,
+        "observed_frame_rate_hz": 100.0,
+        "missing_sequence_frames": 0,
+        "reported_device_drops_during_capture": 0,
+        "device_drops_before_first_frame": 0,
+        "invalid_channel_samples": 0,
+        "gap_p50_us": 10000.0,
+        "gap_p95_us": 10000.0,
+        "scan_span_p95_us": 0.0,
+        "quantiles_window": "last 16384 intervals/scans, all-frame mean rate",
+        "note": "Source device/synthetic time, not physical end-to-end latency."
+      },
+      "replay": {
+        "version": "0.2",
+        "evidence_class": "replay",
+        "source_evidence_class": "synthetic",
+        "source_session_id": "synthetic-field7-circle-normal-20261201",
+        "source_raw_sha256": "4051f057f5d4b1b6d22512548b919cfae4d80885b03547978d87e984c06748c0",
+        "software_git_sha": "99997999fb864646187cf3daa9252cd1586502b0",
+        "method": "centroid",
+        "filter": "one_euro",
+        "controls_sha256": "d0aee100a0720c245e492bd3d43368acad95c4a40910ace8eecae3366f38ef1f",
+        "source_summary": {
+          "session_id": "synthetic-field7-circle-normal-20261201",
+          "evidence_class": "synthetic",
+          "raw_sha256": "4051f057f5d4b1b6d22512548b919cfae4d80885b03547978d87e984c06748c0",
+          "frames": 300,
+          "duration_device_us": 2990000,
+          "observed_frame_rate_hz": 100.0,
+          "missing_sequence_frames": 0,
+          "reported_device_drops_during_capture": 0,
+          "device_drops_before_first_frame": 0,
+          "invalid_channel_samples": 0,
+          "gap_p50_us": 10000.0,
+          "gap_p95_us": 10000.0,
+          "scan_span_p95_us": 0.0,
+          "quantiles_window": "last 16384 intervals/scans, all-frame mean rate",
+          "note": "Source device/synthetic time, not physical end-to-end latency."
+        },
+        "active_frames": 201,
+        "gesture_frames": {
+          "idle": 99,
+          "present": 8,
+          "sweep": 191,
+          "circle": 2
+        },
+        "fault_frames": {},
+        "calibration_input": {
+          "selection": "manifest",
+          "baseline_present": true,
+          "declared_source_raw_sha256": null,
+          "canonical_data_sha256": "5c1aa3ab99b7f86da97fe81a8fb385fdd24406502d618bb7af0eed46fd3ff64a",
+          "digest_scope": "selected calibration object as canonical UTF-8 JSON; not input-file bytes"
+        },
+        "calibration_final": {
+          "method": "verified-idle-median-mad-v1",
+          "epoch": 0,
+          "baseline": [
+            50000.0,
+            50000.0,
+            50000.0,
+            50000.0,
+            50000.0,
+            50000.0,
+            50000.0
+          ],
+          "noise_sigma": [
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916
+          ],
+          "noise": [
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916,
+            8.94427190999916
+          ],
+          "noise_alias_note": "noise is retained for pre-integration callers; new sessions use noise_sigma",
+          "gains": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "polarity": 1,
+          "authority": "operator-verified idle required; quiet hand is not automatically identifiable"
+        },
+        "physical_qualification": "NOT RUN"
+      },
+      "audio": [
+        {
+          "instrument": "vector-theremin",
+          "sample_rate": 16000,
+          "samples": 56000,
+          "peak": 0.30524855852127075,
+          "rms": 0.12714779376983643,
+          "sha256": "d063bc4219e3f92a574e227bdc738f87bec5b145edc77d84905e7f74d21da216",
+          "evidence_class": "offline-render",
+          "listening_test": "NOT RUN"
+        },
+        {
+          "instrument": "field-resonator",
+          "sample_rate": 16000,
+          "samples": 56000,
+          "peak": 0.18171584606170654,
+          "rms": 0.019037753343582153,
+          "sha256": "bda35cba1cb76bb05aedb469a706b206e45cdc47ccaebc64fc3aa7629e6d32ba",
+          "evidence_class": "offline-render",
+          "listening_test": "NOT RUN"
+        },
+        {
+          "instrument": "orbital-hand",
+          "sample_rate": 16000,
+          "samples": 56000,
+          "peak": 0.4076978266239166,
+          "rms": 0.03908075764775276,
+          "sha256": "450e52f8a82e99650087d38c78ec5c35d69266123d753ad1686231cb413187b9",
+          "evidence_class": "offline-render",
+          "listening_test": "NOT RUN"
+        },
+        {
+          "instrument": "spatial-swarm",
+          "sample_rate": 16000,
+          "samples": 56000,
+          "peak": 0.4101441204547882,
+          "rms": 0.10403723269701004,
+          "sha256": "c9a5bd84b25f9d2b4b9e714fc6bb710509dab5ae1f08e334189bab3ea9551d2f",
+          "evidence_class": "offline-render",
+          "listening_test": "NOT RUN"
+        },
+        {
+          "instrument": "gesture-memory",
+          "sample_rate": 16000,
+          "samples": 56000,
+          "peak": 0.4424843192100525,
+          "rms": 0.14946916699409485,
+          "sha256": "1c976114aad04eebb157127b5430c93d58395f65ddd38b3e7afdca0c08b2a3f6",
+          "evidence_class": "offline-render",
+          "listening_test": "NOT RUN"
+        },
+        {
+          "instrument": "direct-electrode",
+          "sample_rate": 16000,
+          "samples": 56000,
+          "peak": 0.30391034483909607,
+          "rms": 0.07264337688684464,
+          "sha256": "19a4882c90dbf8503a8284ec448251182cb3c53dd007c228812f5214c720d5c3",
+          "evidence_class": "offline-render",
+          "listening_test": "NOT RUN"
+        }
+      ],
+      "midi": {
+        "events": 667,
+        "sha256": "4db45703cb0e2eeea5b7a32dd5be9498b13e90e8a9f6e8d3bb19c5afd123cbf9",
+        "evidence_class": "generated-MIDI",
+        "physical_USB_timing": "NOT RUN"
+      },
+      "physical_sensing": "NOT RUN",
+      "physical_usb": "NOT RUN",
+      "listening": "NOT RUN"
+    }
+  },
+  "hosted_ci": {
+    "run_id": 46552489864,
+    "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864",
+    "source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 142319151539,
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/job/142319151539"
+      },
+      {
+        "id": 142319151979,
+        "name": "acquisition (field7-usb-serial-jtag, sdkconfig.usb_serial_jtag, usb-serial-jtag)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/job/142319151979"
+      },
+      {
+        "id": 142319152087,
+        "name": "usb-midi",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/job/142319152087"
+      },
+      {
+        "id": 142319152114,
+        "name": "host (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/job/142319152114"
+      },
+      {
+        "id": 142319152135,
+        "name": "acquisition (field13-uart, sdkconfig.field13, field13)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/job/142319152135"
+      },
+      {
+        "id": 142319152204,
+        "name": "acquisition (field1-uart, sdkconfig.field1, field1)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/job/142319152204"
+      },
+      {
+        "id": 142319152221,
+        "name": "acquisition (field7-uart, sdkconfig.defaults, field7)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/job/142319152221"
+      },
+      {
+        "id": 142319152243,
+        "name": "host (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/job/142319152243"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15442865501,
+        "name": "spatialcap-acquisition-field7-usb-serial-jtag-b039b409ab493459cc878f0a9ac7cdebe9997742",
+        "size_in_bytes": 1254094,
+        "url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15442865501",
+        "archive_download_url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15442865501/zip",
+        "expired": false,
+        "created_at": "2026-12-01T01:23:31Z",
+        "expires_at": "2026-12-31T01:23:30Z",
+        "updated_at": "2026-12-01T01:23:31Z",
+        "digest": "sha256:bb806b072c738eef711efdbbb7e2eb0efea0aaad1c0071de31fd12bf698abb03",
+        "workflow_run": {
+          "id": 46552489864,
+          "repository_id": 1475144895,
+          "head_repository_id": 1475144895,
+          "head_branch": "renaissance/field-instrument-001",
+          "head_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f"
+        },
+        "download_page": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/artifacts/15442865501"
+      },
+      {
+        "id": 15442380071,
+        "name": "spatialcap-browser-b039b409ab493459cc878f0a9ac7cdebe9997742",
+        "size_in_bytes": 908527,
+        "url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15442380071",
+        "archive_download_url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15442380071/zip",
+        "expired": false,
+        "created_at": "2026-12-01T01:21:18Z",
+        "expires_at": "2026-12-31T01:21:16Z",
+        "updated_at": "2026-12-01T01:21:18Z",
+        "digest": "sha256:6f08907eb1921a5265bff61d081c671a86190adcf41276f39b66e0bc008021b2",
+        "workflow_run": {
+          "id": 46552489864,
+          "repository_id": 1475144895,
+          "head_repository_id": 1475144895,
+          "head_branch": "renaissance/field-instrument-001",
+          "head_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f"
+        },
+        "download_page": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/artifacts/15442380071"
+      },
+      {
+        "id": 15441982360,
+        "name": "spatialcap-acquisition-field7-uart-b039b409ab493459cc878f0a9ac7cdebe9997742",
+        "size_in_bytes": 1279513,
+        "url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441982360",
+        "archive_download_url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441982360/zip",
+        "expired": false,
+        "created_at": "2026-12-01T01:23:42Z",
+        "expires_at": "2026-12-31T01:23:41Z",
+        "updated_at": "2026-12-01T01:23:42Z",
+        "digest": "sha256:4fadc290d59e5d45b538ae1ed451187f21fb2750e3eaa077b354c88861eb2d55",
+        "workflow_run": {
+          "id": 46552489864,
+          "repository_id": 1475144895,
+          "head_repository_id": 1475144895,
+          "head_branch": "renaissance/field-instrument-001",
+          "head_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f"
+        },
+        "download_page": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/artifacts/15441982360"
+      },
+      {
+        "id": 15441792679,
+        "name": "spatialcap-acquisition-field1-uart-b039b409ab493459cc878f0a9ac7cdebe9997742",
+        "size_in_bytes": 1279421,
+        "url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441792679",
+        "archive_download_url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441792679/zip",
+        "expired": false,
+        "created_at": "2026-12-01T01:24:06Z",
+        "expires_at": "2026-12-31T01:24:05Z",
+        "updated_at": "2026-12-01T01:24:06Z",
+        "digest": "sha256:c1d06f061ad64214c83405eb412bddeeacb0a30f3aed35cb4698afe6216b6479",
+        "workflow_run": {
+          "id": 46552489864,
+          "repository_id": 1475144895,
+          "head_repository_id": 1475144895,
+          "head_branch": "renaissance/field-instrument-001",
+          "head_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f"
+        },
+        "download_page": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/artifacts/15441792679"
+      },
+      {
+        "id": 15441487797,
+        "name": "spatialcap-host-windows-latest-b039b409ab493459cc878f0a9ac7cdebe9997742",
+        "size_in_bytes": 946263,
+        "url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441487797",
+        "archive_download_url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441487797/zip",
+        "expired": false,
+        "created_at": "2026-12-01T01:22:42Z",
+        "expires_at": "2026-12-31T01:22:41Z",
+        "updated_at": "2026-12-01T01:22:42Z",
+        "digest": "sha256:522bab3ab55432422f33870974ee5983785e1fe5b9fd0e1a3517a2276d9f1182",
+        "workflow_run": {
+          "id": 46552489864,
+          "repository_id": 1475144895,
+          "head_repository_id": 1475144895,
+          "head_branch": "renaissance/field-instrument-001",
+          "head_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f"
+        },
+        "download_page": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/artifacts/15441487797"
+      },
+      {
+        "id": 15441483007,
+        "name": "spatialcap-host-ubuntu-latest-b039b409ab493459cc878f0a9ac7cdebe9997742",
+        "size_in_bytes": 959877,
+        "url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441483007",
+        "archive_download_url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441483007/zip",
+        "expired": false,
+        "created_at": "2026-12-01T01:23:14Z",
+        "expires_at": "2026-12-31T01:23:13Z",
+        "updated_at": "2026-12-01T01:23:14Z",
+        "digest": "sha256:90bfe338e2488e93b1a2dbf54ede4ee54aec020c8ca9add25659de5145d047da",
+        "workflow_run": {
+          "id": 46552489864,
+          "repository_id": 1475144895,
+          "head_repository_id": 1475144895,
+          "head_branch": "renaissance/field-instrument-001",
+          "head_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f"
+        },
+        "download_page": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/artifacts/15441483007"
+      },
+      {
+        "id": 15441403208,
+        "name": "spatialcap-native-usb-midi-b039b409ab493459cc878f0a9ac7cdebe9997742",
+        "size_in_bytes": 1639083,
+        "url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441403208",
+        "archive_download_url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15441403208/zip",
+        "expired": false,
+        "created_at": "2026-12-01T01:22:47Z",
+        "expires_at": "2026-12-31T01:22:46Z",
+        "updated_at": "2026-12-01T01:22:47Z",
+        "digest": "sha256:32132d262f783f011f44bbfa2a6d4e68493d00fc2d6db3faadf8611567f2d09e",
+        "workflow_run": {
+          "id": 46552489864,
+          "repository_id": 1475144895,
+          "head_repository_id": 1475144895,
+          "head_branch": "renaissance/field-instrument-001",
+          "head_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f"
+        },
+        "download_page": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/artifacts/15441403208"
+      },
+      {
+        "id": 15440489936,
+        "name": "spatialcap-acquisition-field13-uart-b039b409ab493459cc878f0a9ac7cdebe9997742",
+        "size_in_bytes": 1279580,
+        "url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15440489936",
+        "archive_download_url": "https://api.github.com/repos/techrote/S3-spatialcap/actions/artifacts/15440489936/zip",
+        "expired": false,
+        "created_at": "2026-12-01T01:22:27Z",
+        "expires_at": "2026-12-31T01:22:27Z",
+        "updated_at": "2026-12-01T01:22:27Z",
+        "digest": "sha256:d9b0c9bbd0b6a00c28152daefe3a8299b9c1ad078af1b31bb7b97512c5973d25",
+        "workflow_run": {
+          "id": 46552489864,
+          "repository_id": 1475144895,
+          "head_repository_id": 1475144895,
+          "head_branch": "renaissance/field-instrument-001",
+          "head_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f"
+        },
+        "download_page": "https://github.com/techrote/S3-spatialcap/actions/runs/46552489864/artifacts/15440489936"
+      }
+    ],
+    "artifact_verification": "ZIP integrity and published SHA256 verified for eight artifacts; raw digest verified for browser capture.",
+    "host_tests": {
+      "linux": {
+        "tests": 278,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "duration_s": 6.817,
+        "passed": 278
+      },
+      "windows": {
+        "tests": 278,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1,
+        "duration_s": 9.109,
+        "passed": 277
+      }
+    }
+  },
+  "physical": {
+    "flashing": "NOT RUN",
+    "sensing_range": "NOT RUN",
+    "physical_noise": "NOT RUN",
+    "physical_sample_rate": "NOT RUN",
+    "physical_latency": "NOT RUN",
+    "grounding": "NOT RUN",
+    "shielding": "NOT RUN",
+    "XYZ_accuracy": "NOT RUN",
+    "two_hand_separation": "NOT RUN",
+    "USB_enumeration_and_timing": "NOT RUN",
+    "acoustic_output": "NOT RUN",
+    "musical_feel": "NOT RUN"
+  },
+  "firmware": {
+    "field1": {
+      "evidence_class": "hosted-build",
+      "target": "esp32s3",
+      "sdk_pin": "v5.5.2",
+      "profile": "field1-uart",
+      "source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "source_tree": "400dc707fef1b144b7cbeb6c44a6cc6d86378456",
+      "configured_source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "sdkconfig_sha256": "c19f123e087f41e3eb6a8ab8b401c6550a6d8d88b419f0732b414aea10b27d43",
+      "effective_sdk": "v5.5.2",
+      "xtensa_elf_verified": true,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "artifacts": {
+        "spatialcap_acquisition.bin": {
+          "bytes": 172336,
+          "sha256": "9f60eeb92c85d04456e13fc56d54dc54bc43c595bb93e01fa3344b88f74deba4"
+        },
+        "spatialcap_acquisition.elf": {
+          "bytes": 3259300,
+          "sha256": "b4c271cac906cda2ae4bf0c3557c8a860463605a9ae21cc6a79f1fe9b5df6760"
+        },
+        "bootloader/bootloader.bin": {
+          "bytes": 13824,
+          "sha256": "c763dddbf1843fc14dda810d5a4f3271cbc3f44179ded87b2e8001fd71eb54dc"
+        },
+        "partition_table/partition-table.bin": {
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        },
+        "sdkconfig": {
+          "bytes": 46342,
+          "sha256": "c19f123e087f41e3eb6a8ab8b401c6550a6d8d88b419f0732b414aea10b27d43"
+        },
+        "config/sdkconfig.h": {
+          "bytes": 36813,
+          "sha256": "349a35306dccd3f5eef7d1d2a2173eb4b7893b89e2aad5d5d39e0c1b7f56c516"
+        },
+        "flasher_args.json": {
+          "bytes": 935,
+          "sha256": "a28258caa9ecba913fc38c6f33c7e8db0addb56acef2a19f6446582ee0f3f0af"
+        }
+      },
+      "physical_flash": "NOT RUN",
+      "physical_acquisition": "NOT RUN",
+      "physical_USB": "NOT RUN",
+      "disposition": "Draft/HOLD",
+      "effective_profile": {
+        "profile": "field1",
+        "result": "PASS",
+        "evidence_class": "hosted_build",
+        "physical_status": "NOT RUN",
+        "target": "esp32s3",
+        "sdk_tag": "v5.5.2",
+        "source_revision_at_configure": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+        "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0",
+        "transport": {
+          "kind": "uart0",
+          "baudrate": 921600,
+          "tx_gpio": 43,
+          "rx_gpio": 44
+        },
+        "channel_mask": "0x10",
+        "requested_period_ms": 10,
+        "sdkconfig_sha256": "c19f123e087f41e3eb6a8ab8b401c6550a6d8d88b419f0732b414aea10b27d43",
+        "application_source_sha256": "f3df01efeb174fc8b76dd04ca2e41e76d34b858093b2c8f02a9db4acaa4e8160",
+        "files": {
+          "spatialcap_acquisition.bin": {
+            "sha256": "9f60eeb92c85d04456e13fc56d54dc54bc43c595bb93e01fa3344b88f74deba4",
+            "bytes": 172336
+          },
+          "spatialcap_acquisition.elf": {
+            "sha256": "b4c271cac906cda2ae4bf0c3557c8a860463605a9ae21cc6a79f1fe9b5df6760",
+            "bytes": 3259300
+          },
+          "bootloader/bootloader.bin": {
+            "sha256": "c763dddbf1843fc14dda810d5a4f3271cbc3f44179ded87b2e8001fd71eb54dc",
+            "bytes": 13824
+          },
+          "partition_table/partition-table.bin": {
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "bytes": 3072
+          }
+        }
+      }
+    },
+    "field7": {
+      "evidence_class": "hosted-build",
+      "target": "esp32s3",
+      "sdk_pin": "v5.5.2",
+      "profile": "field7-uart",
+      "source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "source_tree": "400dc707fef1b144b7cbeb6c44a6cc6d86378456",
+      "configured_source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "sdkconfig_sha256": "3e56ed501a2b12df73b96aeb145367d55029e22a0e8001872d658f64998ad28f",
+      "effective_sdk": "v5.5.2",
+      "xtensa_elf_verified": true,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "artifacts": {
+        "spatialcap_acquisition.bin": {
+          "bytes": 172352,
+          "sha256": "514fec3629225b42f3bfad634f2bf29d6f195c804fad7c61c798efdd8f38599e"
+        },
+        "spatialcap_acquisition.elf": {
+          "bytes": 3259324,
+          "sha256": "b2299c9333b8acadd372caa18a44a6976ec71448372bd69502f5c58f0048f8a2"
+        },
+        "bootloader/bootloader.bin": {
+          "bytes": 13824,
+          "sha256": "e727fca4312565351c151b9e727737a8e89e168b3f01de79157c7b2f3c8ae907"
+        },
+        "partition_table/partition-table.bin": {
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        },
+        "sdkconfig": {
+          "bytes": 46343,
+          "sha256": "3e56ed501a2b12df73b96aeb145367d55029e22a0e8001872d658f64998ad28f"
+        },
+        "config/sdkconfig.h": {
+          "bytes": 36814,
+          "sha256": "d4b41dff25541cf30d293d6f5f41c6ddc80061f8da8c5602af044a13e0e46da0"
+        },
+        "flasher_args.json": {
+          "bytes": 935,
+          "sha256": "a28258caa9ecba913fc38c6f33c7e8db0addb56acef2a19f6446582ee0f3f0af"
+        }
+      },
+      "physical_flash": "NOT RUN",
+      "physical_acquisition": "NOT RUN",
+      "physical_USB": "NOT RUN",
+      "disposition": "Draft/HOLD",
+      "effective_profile": {
+        "profile": "field7",
+        "result": "PASS",
+        "evidence_class": "hosted_build",
+        "physical_status": "NOT RUN",
+        "target": "esp32s3",
+        "sdk_tag": "v5.5.2",
+        "source_revision_at_configure": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+        "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0",
+        "transport": {
+          "kind": "uart0",
+          "baudrate": 921600,
+          "tx_gpio": 43,
+          "rx_gpio": 44
+        },
+        "channel_mask": "0x7f0",
+        "requested_period_ms": 10,
+        "sdkconfig_sha256": "3e56ed501a2b12df73b96aeb145367d55029e22a0e8001872d658f64998ad28f",
+        "application_source_sha256": "f3df01efeb174fc8b76dd04ca2e41e76d34b858093b2c8f02a9db4acaa4e8160",
+        "files": {
+          "spatialcap_acquisition.bin": {
+            "sha256": "514fec3629225b42f3bfad634f2bf29d6f195c804fad7c61c798efdd8f38599e",
+            "bytes": 172352
+          },
+          "spatialcap_acquisition.elf": {
+            "sha256": "b2299c9333b8acadd372caa18a44a6976ec71448372bd69502f5c58f0048f8a2",
+            "bytes": 3259324
+          },
+          "bootloader/bootloader.bin": {
+            "sha256": "e727fca4312565351c151b9e727737a8e89e168b3f01de79157c7b2f3c8ae907",
+            "bytes": 13824
+          },
+          "partition_table/partition-table.bin": {
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "bytes": 3072
+          }
+        }
+      }
+    },
+    "field13": {
+      "evidence_class": "hosted-build",
+      "target": "esp32s3",
+      "sdk_pin": "v5.5.2",
+      "profile": "field13-uart",
+      "source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "source_tree": "400dc707fef1b144b7cbeb6c44a6cc6d86378456",
+      "configured_source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "sdkconfig_sha256": "a25c250a66e0f8a459ef8c467c85af25b7df0e553e00740c13ce1c7868cb025e",
+      "effective_sdk": "v5.5.2",
+      "xtensa_elf_verified": true,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "artifacts": {
+        "spatialcap_acquisition.bin": {
+          "bytes": 172352,
+          "sha256": "9617529b15b61d5a462948d6705a10a72cfd3224ff42cdde713f90342c797541"
+        },
+        "spatialcap_acquisition.elf": {
+          "bytes": 3259324,
+          "sha256": "f40a0c6d5a1221482c509635580fba083f6d66ca99f22d94668bbcf9a562615a"
+        },
+        "bootloader/bootloader.bin": {
+          "bytes": 13824,
+          "sha256": "091c1831d9b08a9735d827073c00d1b8f2c47b47514167f4e9b122a1179ae2c2"
+        },
+        "partition_table/partition-table.bin": {
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        },
+        "sdkconfig": {
+          "bytes": 46344,
+          "sha256": "a25c250a66e0f8a459ef8c467c85af25b7df0e553e00740c13ce1c7868cb025e"
+        },
+        "config/sdkconfig.h": {
+          "bytes": 36815,
+          "sha256": "969094e76453d0ecc59104fb66bbaf6f0d3e470ea79c9ac486c71db0e667e3d1"
+        },
+        "flasher_args.json": {
+          "bytes": 935,
+          "sha256": "a28258caa9ecba913fc38c6f33c7e8db0addb56acef2a19f6446582ee0f3f0af"
+        }
+      },
+      "physical_flash": "NOT RUN",
+      "physical_acquisition": "NOT RUN",
+      "physical_USB": "NOT RUN",
+      "disposition": "Draft/HOLD",
+      "effective_profile": {
+        "profile": "field13",
+        "result": "PASS",
+        "evidence_class": "hosted_build",
+        "physical_status": "NOT RUN",
+        "target": "esp32s3",
+        "sdk_tag": "v5.5.2",
+        "source_revision_at_configure": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+        "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0",
+        "transport": {
+          "kind": "uart0",
+          "baudrate": 921600,
+          "tx_gpio": 43,
+          "rx_gpio": 44
+        },
+        "channel_mask": "0x7ff6",
+        "requested_period_ms": 20,
+        "sdkconfig_sha256": "a25c250a66e0f8a459ef8c467c85af25b7df0e553e00740c13ce1c7868cb025e",
+        "application_source_sha256": "f3df01efeb174fc8b76dd04ca2e41e76d34b858093b2c8f02a9db4acaa4e8160",
+        "files": {
+          "spatialcap_acquisition.bin": {
+            "sha256": "9617529b15b61d5a462948d6705a10a72cfd3224ff42cdde713f90342c797541",
+            "bytes": 172352
+          },
+          "spatialcap_acquisition.elf": {
+            "sha256": "f40a0c6d5a1221482c509635580fba083f6d66ca99f22d94668bbcf9a562615a",
+            "bytes": 3259324
+          },
+          "bootloader/bootloader.bin": {
+            "sha256": "091c1831d9b08a9735d827073c00d1b8f2c47b47514167f4e9b122a1179ae2c2",
+            "bytes": 13824
+          },
+          "partition_table/partition-table.bin": {
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "bytes": 3072
+          }
+        }
+      }
+    },
+    "usj": {
+      "evidence_class": "hosted-build",
+      "target": "esp32s3",
+      "sdk_pin": "v5.5.2",
+      "profile": "field7-usb-serial-jtag",
+      "source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "source_tree": "400dc707fef1b144b7cbeb6c44a6cc6d86378456",
+      "configured_source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "sdkconfig_sha256": "08249086c4acad1357a12acc86893998e4019d292196550c6a4ea2b4fd72210f",
+      "effective_sdk": "v5.5.2",
+      "xtensa_elf_verified": true,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "artifacts": {
+        "spatialcap_acquisition.bin": {
+          "bytes": 172032,
+          "sha256": "9e66a4e7fb92b99279eaf37901cf8039649d13b05aeffb1db13e21a09e67a3db"
+        },
+        "spatialcap_acquisition.elf": {
+          "bytes": 3202864,
+          "sha256": "f46b2510a161c894442aecfe140bcdaeb31d067e57fa4e6a96048cf509feef88"
+        },
+        "bootloader/bootloader.bin": {
+          "bytes": 13808,
+          "sha256": "2be20ce107ea8247b16165fff816eacde163d99dc96ba42f63272c15e85323d0"
+        },
+        "partition_table/partition-table.bin": {
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        },
+        "sdkconfig": {
+          "bytes": 45917,
+          "sha256": "08249086c4acad1357a12acc86893998e4019d292196550c6a4ea2b4fd72210f"
+        },
+        "config/sdkconfig.h": {
+          "bytes": 36255,
+          "sha256": "92df3d30b7d8924d74473ea6edfa4129cd12d7b67e0a1ce367078192ab44f65e"
+        },
+        "flasher_args.json": {
+          "bytes": 935,
+          "sha256": "a28258caa9ecba913fc38c6f33c7e8db0addb56acef2a19f6446582ee0f3f0af"
+        }
+      },
+      "physical_flash": "NOT RUN",
+      "physical_acquisition": "NOT RUN",
+      "physical_USB": "NOT RUN",
+      "disposition": "Draft/HOLD",
+      "effective_profile": {
+        "profile": "usb-serial-jtag",
+        "result": "PASS",
+        "evidence_class": "hosted_build",
+        "physical_status": "NOT RUN",
+        "target": "esp32s3",
+        "sdk_tag": "v5.5.2",
+        "source_revision_at_configure": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+        "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0",
+        "transport": {
+          "kind": "usb-serial-jtag",
+          "not_usb_otg_midi": true
+        },
+        "channel_mask": "0x7f0",
+        "requested_period_ms": 10,
+        "sdkconfig_sha256": "08249086c4acad1357a12acc86893998e4019d292196550c6a4ea2b4fd72210f",
+        "application_source_sha256": "f3df01efeb174fc8b76dd04ca2e41e76d34b858093b2c8f02a9db4acaa4e8160",
+        "files": {
+          "spatialcap_acquisition.bin": {
+            "sha256": "9e66a4e7fb92b99279eaf37901cf8039649d13b05aeffb1db13e21a09e67a3db",
+            "bytes": 172032
+          },
+          "spatialcap_acquisition.elf": {
+            "sha256": "f46b2510a161c894442aecfe140bcdaeb31d067e57fa4e6a96048cf509feef88",
+            "bytes": 3202864
+          },
+          "bootloader/bootloader.bin": {
+            "sha256": "2be20ce107ea8247b16165fff816eacde163d99dc96ba42f63272c15e85323d0",
+            "bytes": 13808
+          },
+          "partition_table/partition-table.bin": {
+            "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "bytes": 3072
+          }
+        }
+      }
+    },
+    "native": {
+      "evidence_class": "hosted-build",
+      "target": "esp32s3",
+      "sdk_pin": "v5.5.2",
+      "profile": "native-usb-midi",
+      "source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "source_tree": "400dc707fef1b144b7cbeb6c44a6cc6d86378456",
+      "configured_source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+      "sdkconfig_sha256": "b3c312b6915dc72a22e5b3eb0341dee21894b4016ca20cc8ea714ebc36df9775",
+      "effective_sdk": "v5.5.2",
+      "xtensa_elf_verified": true,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "artifacts": {
+        "spatialcap_usb_midi.bin": {
+          "bytes": 222416,
+          "sha256": "ee73264c68bb8fea08816990e2a100c0edf8ad85e538b4061b01f644d7c074cc"
+        },
+        "spatialcap_usb_midi.elf": {
+          "bytes": 4149656,
+          "sha256": "05ea79e43bed7785a43192594b2665847095a00587797d9daed0a6ebe4fdf24a"
+        },
+        "bootloader/bootloader.bin": {
+          "bytes": 13824,
+          "sha256": "d0165a2643223fadf9efa26971ba00d56b38cade4d04ee143862e3f4626ebdc5"
+        },
+        "partition_table/partition-table.bin": {
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        },
+        "sdkconfig": {
+          "bytes": 58855,
+          "sha256": "b3c312b6915dc72a22e5b3eb0341dee21894b4016ca20cc8ea714ebc36df9775"
+        },
+        "config/sdkconfig.h": {
+          "bytes": 43759,
+          "sha256": "d68e4d1c0003c1bcf4fdee2bb3ad93ca848e479650ed1dba1c33a030786bb0d6"
+        },
+        "flasher_args.json": {
+          "bytes": 929,
+          "sha256": "71bcc9c88ba0d151ccaa081c17ea51f6f23340c824d4a8aee1243aeb5f5f1227"
+        }
+      },
+      "physical_flash": "NOT RUN",
+      "physical_acquisition": "NOT RUN",
+      "physical_USB": "NOT RUN",
+      "disposition": "Draft/HOLD"
+    }
+  },
+  "browsers": [
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.37",
+      "status": "PASS",
+      "checks": "six instruments; six layouts; AudioWorklet start; pointer/keyboard; capture; digest-verified replay; tamper rejection; mobile overflow; panic",
+      "audio_backend": "PulseAudio-module-null-sink-no-acoustic-qualification",
+      "physical_audio": "NOT RUN"
+    },
+    {
+      "browser": "firefox",
+      "version": "142.0.1",
+      "status": "PASS",
+      "checks": "six instruments; six layouts; AudioWorklet start; pointer/keyboard; capture; digest-verified replay; tamper rejection; mobile overflow; panic",
+      "audio_backend": "PulseAudio-module-null-sink-no-acoustic-qualification",
+      "physical_audio": "NOT RUN"
+    }
+  ],
+  "native_dependency_lock": {
+    "path": "firmware/usb_midi/dependencies.lock",
+    "sha256": "2d8dccabfd8b23aa80f377bf2db49c7c5c37fbe81d23d6e8b748f656dc1952bf",
+    "esp_tinyusb": "2.0.1",
+    "tinyusb": "0.21.0~6",
+    "idf": "5.5.2",
+    "origin": "resolved and compiled in the native target job of this successful CI run"
+  }
+}

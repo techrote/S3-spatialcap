@@ -1,0 +1,181 @@
+{
+  "evidence_class": "hosted-software",
+  "source_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.11.18",
+  "raw": {
+    "session_id": "synthetic-field7-circle-normal-20261201",
+    "evidence_class": "synthetic",
+    "raw_sha256": "4051f057f5d4b1b6d22512548b919cfae4d80885b03547978d87e984c06748c0",
+    "frames": 300,
+    "duration_device_us": 2990000,
+    "observed_frame_rate_hz": 100.0,
+    "missing_sequence_frames": 0,
+    "reported_device_drops_during_capture": 0,
+    "device_drops_before_first_frame": 0,
+    "invalid_channel_samples": 0,
+    "gap_p50_us": 10000.0,
+    "gap_p95_us": 10000.0,
+    "scan_span_p95_us": 0.0,
+    "quantiles_window": "last 16384 intervals/scans, all-frame mean rate",
+    "note": "Source device/synthetic time, not physical end-to-end latency."
+  },
+  "replay": {
+    "version": "0.2",
+    "evidence_class": "replay",
+    "source_evidence_class": "synthetic",
+    "source_session_id": "synthetic-field7-circle-normal-20261201",
+    "source_raw_sha256": "4051f057f5d4b1b6d22512548b919cfae4d80885b03547978d87e984c06748c0",
+    "software_git_sha": "9faa97fac839a6e8d52cfed625c9d2e74d98a35f",
+    "method": "centroid",
+    "filter": "one_euro",
+    "controls_sha256": "d0aee100a0720c245e492bd3d43368acad95c4a40910ace8eecae3366f38ef1f",
+    "source_summary": {
+      "session_id": "synthetic-field7-circle-normal-20261201",
+      "evidence_class": "synthetic",
+      "raw_sha256": "4051f057f5d4b1b6d22512548b919cfae4d80885b03547978d87e984c06748c0",
+      "frames": 300,
+      "duration_device_us": 2990000,
+      "observed_frame_rate_hz": 100.0,
+      "missing_sequence_frames": 0,
+      "reported_device_drops_during_capture": 0,
+      "device_drops_before_first_frame": 0,
+      "invalid_channel_samples": 0,
+      "gap_p50_us": 10000.0,
+      "gap_p95_us": 10000.0,
+      "scan_span_p95_us": 0.0,
+      "quantiles_window": "last 16384 intervals/scans, all-frame mean rate",
+      "note": "Source device/synthetic time, not physical end-to-end latency."
+    },
+    "active_frames": 201,
+    "gesture_frames": {
+      "idle": 99,
+      "present": 8,
+      "sweep": 191,
+      "circle": 2
+    },
+    "fault_frames": {},
+    "calibration_input": {
+      "selection": "manifest",
+      "baseline_present": true,
+      "declared_source_raw_sha256": null,
+      "canonical_data_sha256": "5c1aa3ab99b7f86da97fe81a8fb385fdd24406502d618bb7af0eed46fd3ff64a",
+      "digest_scope": "selected calibration object as canonical UTF-8 JSON; not input-file bytes"
+    },
+    "calibration_final": {
+      "method": "verified-idle-median-mad-v1",
+      "epoch": 0,
+      "baseline": [
+        50000.0,
+        50000.0,
+        50000.0,
+        50000.0,
+        50000.0,
+        50000.0,
+        50000.0
+      ],
+      "noise_sigma": [
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916
+      ],
+      "noise": [
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916,
+        8.94427190999916
+      ],
+      "noise_alias_note": "noise is retained for pre-integration callers; new sessions use noise_sigma",
+      "gains": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "polarity": 1,
+      "authority": "operator-verified idle required; quiet hand is not automatically identifiable"
+    },
+    "physical_qualification": "NOT RUN"
+  },
+  "audio": [
+    {
+      "instrument": "vector-theremin",
+      "sample_rate": 16000,
+      "samples": 56000,
+      "peak": 0.30524855852127075,
+      "rms": 0.12714779376983643,
+      "sha256": "d063bc4219e3f92a574e227bdc738f87bec5b145edc77d84905e7f74d21da216",
+      "evidence_class": "offline-render",
+      "listening_test": "NOT RUN"
+    },
+    {
+      "instrument": "field-resonator",
+      "sample_rate": 16000,
+      "samples": 56000,
+      "peak": 0.18171584606170654,
+      "rms": 0.019037753343582153,
+      "sha256": "bda35cba1cb76bb05aedb469a706b206e45cdc47ccaebc64fc3aa7629e6d32ba",
+      "evidence_class": "offline-render",
+      "listening_test": "NOT RUN"
+    },
+    {
+      "instrument": "orbital-hand",
+      "sample_rate": 16000,
+      "samples": 56000,
+      "peak": 0.4076978266239166,
+      "rms": 0.03908075764775276,
+      "sha256": "450e52f8a82e99650087d38c78ec5c35d69266123d753ad1686231cb413187b9",
+      "evidence_class": "offline-render",
+      "listening_test": "NOT RUN"
+    },
+    {
+      "instrument": "spatial-swarm",
+      "sample_rate": 16000,
+      "samples": 56000,
+      "peak": 0.4101441204547882,
+      "rms": 0.10403723269701004,
+      "sha256": "c9a5bd84b25f9d2b4b9e714fc6bb710509dab5ae1f08e334189bab3ea9551d2f",
+      "evidence_class": "offline-render",
+      "listening_test": "NOT RUN"
+    },
+    {
+      "instrument": "gesture-memory",
+      "sample_rate": 16000,
+      "samples": 56000,
+      "peak": 0.4424843192100525,
+      "rms": 0.14946916699409485,
+      "sha256": "1c976114aad04eebb157127b5430c93d58395f65ddd38b3e7afdca0c08b2a3f6",
+      "evidence_class": "offline-render",
+      "listening_test": "NOT RUN"
+    },
+    {
+      "instrument": "direct-electrode",
+      "sample_rate": 16000,
+      "samples": 56000,
+      "peak": 0.30391034483909607,
+      "rms": 0.07264337688684464,
+      "sha256": "19a4882c90dbf8503a8284ec448251182cb3c53dd007c228812f5214c720d5c3",
+      "evidence_class": "offline-render",
+      "listening_test": "NOT RUN"
+    }
+  ],
+  "midi": {
+    "events": 667,
+    "sha256": "4db45703cb0e2eeea5b7a32dd5be9498b13e90e8a9f6e8d3bb19c5afd123cbf9",
+    "evidence_class": "generated-MIDI",
+    "physical_USB_timing": "NOT RUN"
+  },
+  "physical_sensing": "NOT RUN",
+  "physical_usb": "NOT RUN",
+  "listening": "NOT RUN"
+}

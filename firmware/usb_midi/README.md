@@ -1,7 +1,8 @@
 # Native FIELD-7 USB MIDI candidate
 
 **Draft/HOLD.** Independent ESP32-S3 / ESP-IDF **v5.5.2** application. The managed
-`espressif/esp_tinyusb` component is pinned to **2.0.1**. Target cross-build results
+`espressif/esp_tinyusb` component is pinned to **2.0.1**. The checked-in dependency lock also pins its resolved
+`espressif/tinyusb` dependency to **0.21.0~6**, with component hashes. Target cross-build results
 belong in the mission qualification report and CI artifacts. No board was flashed;
 enumeration, sensing, MIDI timing, grounding and musical feel are **NOT RUN**.
 
