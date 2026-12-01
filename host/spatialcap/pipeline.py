@@ -91,7 +91,7 @@ class ControlPipeline:
         if len(set(polarities)) != 1:
             raise SessionError("this specimen requires common sensor polarity; normalize mixed hardware separately")
         baseline = self.calibration.get("baseline")
-        noise = self.calibration.get("noise_sigma")
+        noise = self.calibration.get("noise_sigma", self.calibration.get("noise"))
         if noise is None and self.calibration.get("noise_mad") is not None:
             noise = np.maximum(1.0, np.asarray(self.calibration["noise_mad"]) * 1.4826)
         self.calibrator = BaselineCalibrator(self.layout.channel_count, baseline=baseline, noise=noise,

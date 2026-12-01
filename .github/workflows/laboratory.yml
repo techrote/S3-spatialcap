@@ -2,7 +2,7 @@ name: Cloud laboratory qualification
 
 on:
   push:
-    branches: [main, 'renaissance/**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -56,6 +58,8 @@ jobs:
             defaults: sdkconfig.usb_serial_jtag
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Cross-build native ESP32-S3 acquisition (physical tests NOT RUN)
         shell: bash
         working-directory: firmware/acquisition
@@ -63,6 +67,7 @@ jobs:
           IDF_TARGET: esp32s3
         run: |
           . "$IDF_PATH/export.sh"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           idf.py --version
           idf.py -B build -D SDKCONFIG=build/sdkconfig -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;${{ matrix.defaults }}' build
           idf.py -B build size
