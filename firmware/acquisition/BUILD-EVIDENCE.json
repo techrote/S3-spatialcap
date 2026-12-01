@@ -1,0 +1,161 @@
+{
+  "date_utc": "2026-12-01",
+  "sdk_commit": "30aaf64524299d3bde422ca9a2848090d1bc5d0f",
+  "scope": "Hosted cross-compilation and effective configuration validation only; no hardware execution",
+  "builds": [
+    {
+      "profile": "field7",
+      "result": "PASS",
+      "evidence_class": "hosted_build",
+      "physical_status": "NOT RUN",
+      "target": "esp32s3",
+      "sdk_tag": "v5.5.2",
+      "source_revision_at_configure": "ef05e547bb9227f9ad869545b3a6d17aa27a90ae",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0",
+      "transport": {
+        "kind": "uart0",
+        "baudrate": 921600,
+        "tx_gpio": 43,
+        "rx_gpio": 44
+      },
+      "channel_mask": "0x7f0",
+      "requested_period_ms": 10,
+      "sdkconfig_sha256": "3e56ed501a2b12df73b96aeb145367d55029e22a0e8001872d658f64998ad28f",
+      "application_source_sha256": "f3df01efeb174fc8b76dd04ca2e41e76d34b858093b2c8f02a9db4acaa4e8160",
+      "files": {
+        "spatialcap_acquisition.bin": {
+          "sha256": "75446c3658dd1feef9698cd7d56ec8d4c473d939730d62e3f9ab6198ef06a471",
+          "bytes": 172352
+        },
+        "spatialcap_acquisition.elf": {
+          "sha256": "979b4e211001d9b451897ea40e097122ffded97aca3795fd0ff317eb796534cf",
+          "bytes": 3316812
+        },
+        "bootloader/bootloader.bin": {
+          "sha256": "9c8e0bab4dcc146d69618ec22c65414b6a1392bcfa30eecef21f261cf7d8b387",
+          "bytes": 13824
+        },
+        "partition_table/partition-table.bin": {
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "bytes": 3072
+        }
+      },
+      "build_log_sha256": "e9f6ac9665f48593aa4e0926d6036f73fe67baf12f4cfec650b3c352baceb5ba"
+    },
+    {
+      "profile": "field1",
+      "result": "PASS",
+      "evidence_class": "hosted_build",
+      "physical_status": "NOT RUN",
+      "target": "esp32s3",
+      "sdk_tag": "v5.5.2",
+      "source_revision_at_configure": "ef05e547bb9227f9ad869545b3a6d17aa27a90ae",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0",
+      "transport": {
+        "kind": "uart0",
+        "baudrate": 921600,
+        "tx_gpio": 43,
+        "rx_gpio": 44
+      },
+      "channel_mask": "0x10",
+      "requested_period_ms": 10,
+      "sdkconfig_sha256": "c19f123e087f41e3eb6a8ab8b401c6550a6d8d88b419f0732b414aea10b27d43",
+      "application_source_sha256": "f3df01efeb174fc8b76dd04ca2e41e76d34b858093b2c8f02a9db4acaa4e8160",
+      "files": {
+        "spatialcap_acquisition.bin": {
+          "sha256": "977696b0f119d1f2eba8a5351324ef6a9425836733ccf45e83fd1e73ca52ef15",
+          "bytes": 172336
+        },
+        "spatialcap_acquisition.elf": {
+          "sha256": "188c85937982326e4db5b918d9403fc4a7ca212d26b8ed2d6743f0a63bea830f",
+          "bytes": 3316788
+        },
+        "bootloader/bootloader.bin": {
+          "sha256": "52351265a37b616e590950a566bc30ebe9f67ab8d4dbabe2890503f1bb416a89",
+          "bytes": 13824
+        },
+        "partition_table/partition-table.bin": {
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "bytes": 3072
+        }
+      },
+      "build_log_sha256": "dcc238cff6c8c0ec90a43f131602a6cbd4014356ff14a21bf89751a438145639"
+    },
+    {
+      "profile": "field13",
+      "result": "PASS",
+      "evidence_class": "hosted_build",
+      "physical_status": "NOT RUN",
+      "target": "esp32s3",
+      "sdk_tag": "v5.5.2",
+      "source_revision_at_configure": "ef05e547bb9227f9ad869545b3a6d17aa27a90ae",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0",
+      "transport": {
+        "kind": "uart0",
+        "baudrate": 921600,
+        "tx_gpio": 43,
+        "rx_gpio": 44
+      },
+      "channel_mask": "0x7ff6",
+      "requested_period_ms": 20,
+      "sdkconfig_sha256": "a25c250a66e0f8a459ef8c467c85af25b7df0e553e00740c13ce1c7868cb025e",
+      "application_source_sha256": "f3df01efeb174fc8b76dd04ca2e41e76d34b858093b2c8f02a9db4acaa4e8160",
+      "files": {
+        "spatialcap_acquisition.bin": {
+          "sha256": "b92235da121c9961ead059d2e04b23a6ef2e6bcae65792c35e000f6610980286",
+          "bytes": 172352
+        },
+        "spatialcap_acquisition.elf": {
+          "sha256": "c1a9e636a14322614008a14acccc764b52546dfdcf6627358390d61679a3524d",
+          "bytes": 3316820
+        },
+        "bootloader/bootloader.bin": {
+          "sha256": "e1d77e59358a4999a76fdb6a8041778968ee79396d909ef2f71a6d9e8712cc9b",
+          "bytes": 13824
+        },
+        "partition_table/partition-table.bin": {
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "bytes": 3072
+        }
+      },
+      "build_log_sha256": "08039c49e208825ec7f5b1364e595c1dba5e8b8b4a86f9a302fa8dc2fa4b213c"
+    },
+    {
+      "profile": "usb-serial-jtag",
+      "result": "PASS",
+      "evidence_class": "hosted_build",
+      "physical_status": "NOT RUN",
+      "target": "esp32s3",
+      "sdk_tag": "v5.5.2",
+      "source_revision_at_configure": "9969ce07b355190133a1eea77c1a09f8d7bf2314",
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0",
+      "transport": {
+        "kind": "usb-serial-jtag",
+        "not_usb_otg_midi": true
+      },
+      "channel_mask": "0x7f0",
+      "requested_period_ms": 10,
+      "sdkconfig_sha256": "08249086c4acad1357a12acc86893998e4019d292196550c6a4ea2b4fd72210f",
+      "application_source_sha256": "f3df01efeb174fc8b76dd04ca2e41e76d34b858093b2c8f02a9db4acaa4e8160",
+      "files": {
+        "spatialcap_acquisition.bin": {
+          "sha256": "37e6e52dd4fcfb88335a7f8cd6934bfbc1f8c3ccb5147389dfc9ca9127863676",
+          "bytes": 172032
+        },
+        "spatialcap_acquisition.elf": {
+          "sha256": "197b0d20f7b037a86d2cebd278f809f26330be457223f4e48613df403f78385a",
+          "bytes": 3260120
+        },
+        "bootloader/bootloader.bin": {
+          "sha256": "6bc7b159bf678f14448a52f39068cdf2cac93abdeb3721852741abdf353153af",
+          "bytes": 13808
+        },
+        "partition_table/partition-table.bin": {
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "bytes": 3072
+        }
+      },
+      "build_log_sha256": "a16a7a34530cb51553ac1a21e79c79e88e51f8c948e089082a6fd2403cf8ed4c"
+    }
+  ]
+}

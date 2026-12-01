@@ -1,0 +1,156 @@
+{
+  "schema_version": "0.1",
+  "geometry_id": "FIELD-13",
+  "units": "mm",
+  "coordinate_system": "right-handed x east y north z up",
+  "status": "proposed_not_measured",
+  "board_pinout_verified": false,
+  "description": "Proposed synthetic layout; board pinout not verified",
+  "shield_gpio": null,
+  "series_resistor_ohms": 510,
+  "electrodes": [
+    {
+      "id": "E0",
+      "gpio": 1,
+      "position_mm": [
+        -90.0,
+        -60.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E1",
+      "gpio": 2,
+      "position_mm": [
+        -30.0,
+        -60.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E2",
+      "gpio": 4,
+      "position_mm": [
+        30.0,
+        -60.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E3",
+      "gpio": 5,
+      "position_mm": [
+        90.0,
+        -60.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E4",
+      "gpio": 6,
+      "position_mm": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E5",
+      "gpio": 7,
+      "position_mm": [
+        -30.0,
+        0.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E6",
+      "gpio": 8,
+      "position_mm": [
+        30.0,
+        0.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E7",
+      "gpio": 9,
+      "position_mm": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E8",
+      "gpio": 10,
+      "position_mm": [
+        -90.0,
+        60.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E9",
+      "gpio": 11,
+      "position_mm": [
+        -30.0,
+        60.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E10",
+      "gpio": 12,
+      "position_mm": [
+        30.0,
+        60.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E11",
+      "gpio": 13,
+      "position_mm": [
+        90.0,
+        60.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "main"
+    },
+    {
+      "id": "E12",
+      "gpio": 14,
+      "position_mm": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "radius_mm": 17.5,
+      "group": "reference"
+    }
+  ]
+}

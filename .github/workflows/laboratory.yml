@@ -1,0 +1,175 @@
+name: Cloud laboratory qualification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spatialcap-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -e ".[test,capture]"
+      - run: python -m pytest -q --junitxml=artifacts/pytest.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node host/web/test.mjs
+      - run: python tools/qualify_host.py --out artifacts/host
+      - name: Reproduce comparative synthetic research
+        if: runner.os == 'Linux'
+        run: python -m spatialcap evaluate artifacts/research
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatialcap-host-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
+
+  acquisition:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.2
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: field1-uart
+            defaults: sdkconfig.field1
+            verify: field1
+          - profile: field7-uart
+            defaults: sdkconfig.defaults
+            verify: field7
+          - profile: field13-uart
+            defaults: sdkconfig.field13
+            verify: field13
+          - profile: field7-usb-serial-jtag
+            defaults: sdkconfig.usb_serial_jtag
+            verify: usb-serial-jtag
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Cross-build native ESP32-S3 acquisition (physical tests NOT RUN)
+        shell: bash
+        working-directory: firmware/acquisition
+        env:
+          IDF_TARGET: esp32s3
+        run: |
+          . "$IDF_PATH/export.sh"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          idf.py --version
+          idf.py -B build -D SDKCONFIG=build/sdkconfig -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;${{ matrix.defaults }}' build
+          idf.py -B build size
+          python verify_build.py build --profile '${{ matrix.verify }}' --output build/effective-config.json
+          python ../../tools/build_manifest.py --build build --profile '${{ matrix.profile }}' --out build/qualification.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatialcap-acquisition-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            firmware/acquisition/build/*.bin
+            firmware/acquisition/build/*.elf
+            firmware/acquisition/build/bootloader/bootloader.bin
+            firmware/acquisition/build/partition_table/partition-table.bin
+            firmware/acquisition/build/flasher_args.json
+            firmware/acquisition/build/project_description.json
+            firmware/acquisition/build/qualification.json
+            firmware/acquisition/build/effective-config.json
+            firmware/acquisition/build/sdkconfig
+            firmware/acquisition/build/log/
+          if-no-files-found: warn
+          retention-days: 30
+
+  usb-midi:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.2
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Build native USB MIDI candidate
+        shell: bash
+        working-directory: firmware/usb_midi
+        env:
+          IDF_TARGET: esp32s3
+        run: |
+          . "$IDF_PATH/export.sh"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          idf.py -B build -D SDKCONFIG=build/sdkconfig build
+          idf.py -B build size
+          python ../../tools/build_manifest.py --build build --profile native-usb-midi --out build/qualification.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatialcap-native-usb-midi-${{ github.sha }}
+          path: |
+            firmware/usb_midi/build/*.bin
+            firmware/usb_midi/build/*.elf
+            firmware/usb_midi/build/bootloader/bootloader.bin
+            firmware/usb_midi/build/partition_table/partition-table.bin
+            firmware/usb_midi/build/flasher_args.json
+            firmware/usb_midi/build/project_description.json
+            firmware/usb_midi/build/qualification.json
+            firmware/usb_midi/build/sdkconfig
+            firmware/usb_midi/build/log/
+            firmware/usb_midi/dependencies.lock
+          if-no-files-found: warn
+          retention-days: 30
+
+  browser:
+    # Playwright 1.56.1 supports this dependency set. ubuntu-latest moved to
+    # Ubuntu 26.04 and fails before browser installation with this pinned SDK.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix .browser-tools playwright@1.56.1 --no-audit --no-fund
+      - run: .browser-tools/node_modules/.bin/playwright install --with-deps chromium firefox
+      - name: Provide a virtual audio sink for browser API execution
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=spatialcap_test
+          pactl set-default-sink spatialcap_test
+      - name: Qualify browser UI, replay and AudioWorklet API
+        env:
+          SPATIALCAP_PLAYWRIGHT: ${{ github.workspace }}/.browser-tools/node_modules/playwright
+          SPATIALCAP_BROWSERS: chromium,firefox
+          SPATIALCAP_AUDIO_SINK: PulseAudio-module-null-sink-no-acoustic-qualification
+        run: node host/web/browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatialcap-browser-${{ github.sha }}
+          path: artifacts/browser-smoke/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,52 +1,102 @@
 # S3 SpatialCap
 
-**Multidimensional electric-field musical instruments using the ESP32-S3.**
+**A software, simulation and ESP32-S3 firmware laboratory for contactless field instruments.**
 
-SpatialCap explores how arrays of native capacitive sensing electrodes can provide continuous, contactless, spatially expressive control: a programmable extension of the theremin concept. It is a laboratory for multiple working hardware and firmware interpretations, not a mandate to build one universal platform.
+SpatialCap asks how much expressive information a small array of ordinary self-capacitance electrodes can provide, and what music can emerge from it. The raw electrode vector stays primary. Centroids, gradients, uncertainty, gestures, calibrated model coordinates and coordinate-free synthesis are competing interpretations of that vector.
 
-## Programme
+**Disposition: Draft/HOLD.** This implementation was developed entirely in the cloud. Firmware builds, synthetic tests, generated audio and browser execution are software results. Physical sensing, range, noise, grounding, scan rate, latency, XYZ accuracy, shielding, two-hand separation, real USB timing and instrument feel are **NOT RUN**.
 
-| Lane | Experiment |
+[Mission draft PR](https://github.com/techrote/S3-spatialcap/pull/13) · [Qualification and research report](docs/FIELD-INSTRUMENT-001-FINAL.md) · [Physical campaign](docs/PHYSICAL-CAMPAIGN.md) · [CI runs](https://github.com/techrote/S3-spatialcap/actions/workflows/laboratory.yml)
+
+## Play the host laboratory
+
+Use Python 3.11 or newer from a checkout of this branch:
+
+```sh
+git clone --branch renaissance/field-instrument-001 --single-branch https://github.com/techrote/S3-spatialcap.git
+cd S3-spatialcap
+python -m pip install -e ".[test,capture]"
+python -m spatialcap serve --port 8765
+```
+
+Open **http://127.0.0.1:8765/** on the machine running the command. Press **Enable sound**, choose an instrument, and move the synthetic hand with the pointer or arrow keys. The height slider changes a model coordinate. Space toggles presence; Escape/Panic releases sound. Autopilot and a second proxy support repeatable exploration. The page shows raw counts, normalized proportions, baseline, trajectory, field observables and a labelled quality heuristic. Capture/import preserves raw recordings and verifies their SHA256 before replay. Audio starts only after a user action.
+
+| Instrument | Musical structure | Principal controls |
+| --- | --- | --- |
+| **Vector Theremin** | Continuous multidimensional voice | Direction, strength, speed, spread, trajectory and quality |
+| **Field Resonator** | Bank of coupled resonant elements | Individual electrode excitation and the field distribution |
+| **Orbital Hand** | Persistent virtual orbiters create rhythm and pitch | Movement, direction and field energy |
+| **Spatial Swarm** | Bounded interacting agents produce a moving chord | Field attraction, spread, strength and motion |
+| **Gesture Memory** | Record, replay, mutate and layer bounded trajectories | Live field plus stored control movement |
+| **Direct Electrode** | Coupled oscillator voices follow the vector | Electrode identity, proportion and total strength; no XYZ |
+
+Six portable Python instruments also render stereo WAVs without a DAW. The browser and Python are independent implementations with documented differences; browser-model output is not interchangeable with the quantitative Python forward-model experiments. See the [instrument guide](docs/INSTRUMENTS.md) and [comparison](docs/ADJACENT-REPOSITORIES.md).
+
+## Reproduce the complete FIELD-7 path
+
+Outputs are new directories/files. Commands refuse to overwrite immutable raw sessions. The following uses only synthetic data:
+
+```sh
+python -m spatialcap simulate artifacts/field7-raw --geometry field7 --motion circle --seconds 8 --seed 20261201
+python -m spatialcap inspect artifacts/field7-raw
+python -m spatialcap replay artifacts/field7-raw artifacts/field7-controls --method centroid --filter one_euro
+python -m spatialcap render-audio artifacts/field7-controls/controls.ndjson artifacts/direct-electrode.wav --instrument direct-electrode
+python -m spatialcap render-midi artifacts/field7-controls/controls.ndjson artifacts/field-expression.mid
+python -m spatialcap evaluate artifacts/research
+```
+
+`simulate` supports eight geometries, eight movement fixtures and explicit drift, shifts, invalid/stuck channels, drops, gain/shape mismatch and scan skew. The model uses a bounded softened distance kernel, extended-body proxies and declared nuisance parameters. It is a controlled inference problem, not a validated electrostatic or S3 counter model. Synthetic truth is saved separately and never supplied to an estimator.
+
+`replay` compares centroid, LUT, ridge, nonlinear-model and manifold control paths and five temporal filters. Physical replay requires a supplied calibration; fitted physical coordinate methods need labelled calibration data. The bundled synthetic nonlinear kernel is not accepted as a physical transfer function. Estimates expose rejection reasons and heuristic confidence; abstention remains visible.
+
+`evaluate` writes a reproducible comparison of matched/mismatched inference, geometry observability, dual-group interference, raw-vector nuisance sensitivity, FIELD-13 channel ablation, filter tradeoffs, baseline/fault cases and assumed acquisition budgets. Read coverage beside accepted-only error. The [inference audit](docs/INFERENCE-AUDIT.md) retains failures, exact aliases and confidently wrong model fits.
+
+## Firmware specimens
+
+| Specimen | Purpose | Transport and evidence |
+| --- | --- | --- |
+| [Native acquisition](firmware/acquisition/README.md) | FIELD-1, FIELD-7 and unshielded FIELD-13 raw capture | UART0 at 921600 baud; separate FIELD-7 USB Serial/JTAG profile; four cross-builds qualified |
+| [Native USB MIDI](firmware/usb_midi/README.md) | FIELD-7 direct-vector MPE, explicit empty-field calibration | MIDI-only USB OTG plus independent UART raw recording; cross-build qualified; USB enumeration/timing NOT RUN |
+| [Portable C control](firmware/control/README.md) | Features, one-euro filtering and presence | Bounded no-heap C99 core with host parity tests |
+
+ESP-IDF is pinned to **v5.5.2**; native MIDI pins `esp_tinyusb` **2.0.1**. Static queues separate acquisition, logging and control, with timestamps and explicit losses. Requested periods are engineering inputs, not measured sample rates. CI checks actual Kconfig, source identity and Xtensa ELF output and retains binaries as artifacts. No firmware has been physically flashed in this mission.
+
+The primary provisional GPIO order is 4–10. Chip capability does not approve a board's wiring. GPIO3 remains a strapping concern; GPIO14 is sensing in the unshielded 13-channel profile and cannot simultaneously be a driven shield. Geometry files and the [FIELD-7 printable template](hardware/field7-template.svg) are proposed fixtures.
+
+## Prepare the first physical campaign
+
+```sh
+python -m spatialcap.campaign plan campaign-not-run
+```
+
+This creates dependency-ordered P0–P4 hypotheses, 117 proposed runs, eight incomplete manifest templates, a label contract and separate training/validation grid poses. Every run starts **NOT RUN**. First verify the actual board and FIELD-1 raw behavior, then capture the FIELD-7 vector, obtain independent calibration labels, compare musical mappings and only then change geometry. The [campaign guide](docs/PHYSICAL-CAMPAIGN.md) states hypotheses, independent variables, measurements, possible outcomes and interpretation.
+
+When hardware exists, `spatialcap capture` preserves exact wire bytes, raw v0.1 NDJSON, metadata and a v0.2 session manifest. `python -m spatialcap.campaign analyze SESSION` verifies evidence and reports variation, drift and losses. Optional independently labelled trials support a frozen-threshold detection experiment without inventing range or positional accuracy. The [recording contract](docs/RECORDING.md) explains identity, calibration and replay boundaries.
+
+## Development and qualification
+
+```sh
+python -m pytest -q
+node host/web/test.mjs
+python tools/qualify_host.py --out artifacts/host-witness
+```
+
+The host witness generates raw data, derived controls, six WAVs and an MPE MIDI file. All eight jobs in [the integrated CI run](https://github.com/techrote/S3-spatialcap/actions/runs/46552489864) passed: Linux and Windows host paths, four acquisition profiles, native USB MIDI, and Chromium/Firefox UI and AudioWorklet behavior. Read each job's result at its recorded source revision; a green build never implies hardware qualification.
+
+## Research map
+
+| Area | Documentation |
 | --- | --- |
-| FIELD-1 | Single-electrode range, noise, latency and grounding characterisation |
-| FIELD-7 | Seven-electrode planar hexagon with centre electrode |
-| FIELD-3D | Rods, plates and non-coplanar geometries defining a play volume |
-| FIELD-DUAL | Separate left/right-hand fields; compare isolation and coupling |
-| FIELD-13 | High-channel-count spatial field imaging with optional driven shield |
-| FIELD-ACTIVE | Comparative active-field or specialist front-end experiments, only after native baseline |
-| FIELD-MUSIC | Direct field synthesis, USB MIDI/MPE, and independent DAW/standalone instruments |
-| FIELD-NET | Optional OSC, ESP-NOW and distributed electrodes; not required for standalone operation |
+| Mission intake, contracts and ownership | [RENAISSANCE-001](docs/RENAISSANCE-001.md) |
+| Quantitative results and remaining gates | [Mission report](docs/FIELD-INSTRUMENT-001-FINAL.md) |
+| Synthetic geometry, nuisance model and baseline policy | [Synthetic model](docs/SYNTHETIC-MODEL.md) |
+| Competing inference, uncertainty, filters and gestures | [Inference](docs/INFERENCE.md), [audit](docs/INFERENCE-AUDIT.md) |
+| Musical mappings, bounded DSP and MIDI | [Instruments](docs/INSTRUMENTS.md) |
+| Firmware acquisition and cross-build evidence | [Acquisition](docs/ACQUISITION.md) |
+| Raw data, metadata and replay | [Recording](docs/RECORDING.md) |
+| Hypothesis-led P0–P4 experiments | [Physical campaign](docs/PHYSICAL-CAMPAIGN.md) |
+| Shield, active-field and optional networking | [Extensions](docs/FIELD-EXTENSIONS.md) |
+| Read-only adjacent project intake | [Adjacent repositories](docs/ADJACENT-REPOSITORIES.md) |
+| Original programme and references | [Roadmap](docs/ROADMAP.md), [hardware](docs/HARDWARE.md), [measurement](docs/MEASUREMENT.md), [algorithms](docs/ALGORITHMS.md), [references](docs/REFERENCES.md) |
 
-## First physical build
-
-One ESP32-S3 board with seven accessible touch-capable GPIOs (provisional GPIO4–10), seven separate insulated foil electrodes, and one 510-ohm series resistor per channel near the chip. A single electrode is sufficient for the first measurement. Begin with small pads and compare larger 30–50 mm experimental electrodes at 60–80 mm spacing. Record the actual board pinout before wiring. Never drive a sensing electrode from an external voltage source.
-
-The S3 exposes TOUCH1–14 on GPIO1–14 at chip level; actual board access varies. GPIO14 can be allocated to a driven shield instead of sensing; GPIO3 is a strapping pin and needs explicit boot-state consideration. This is self-capacitance sensing, not a conventional RF antenna array or a guaranteed absolute hand tracker.
-
-## Development principles
-
-- Preserve raw, timestamped measurements and exact acquisition configuration before filtering or mapping.
-- Compare geometry, acquisition, signal processing and musical mapping separately; retain negative results.
-- Treat X/Y centroids, field strength, gradients, dispersion and motion as expressive observables. Calibrated Z, orientation and multiple hands are experimental inference, not guaranteed outputs.
-- Native S3 sensing first. Optional external electronics, wireless clusters and cross-project integration are independent branches of inquiry.
-- Keep host replay and synthetic fixtures distinct from physical evidence. Builds and synthetic tests never prove sensing range or hardware latency.
-- Develop several playable instruments, including direct electrode-vector synthesis without coordinate reconstruction.
-- Publish reproducible firmware, wiring, host tools, session evidence, and explicit qualification dispositions.
-
-## Project documentation
-
-- [Research charter and roadmap](docs/ROADMAP.md)
-- [Electrode experiments and wiring](docs/HARDWARE.md)
-- [Acquisition, calibration and evidence contract](docs/MEASUREMENT.md)
-- [Spatial inference and musical instruments](docs/ALGORITHMS.md)
-- [Technical reference register](docs/REFERENCES.md)
-- [Development instructions](AGENTS.md)
-- [Implementation backlog](https://github.com/techrote/S3-spatialcap/issues)
-
-## Starting status
-
-Programme setup only. No physical range, positioning accuracy, frame rate, firmware build or musical usability has yet been established. Initial numerical values are test points or engineering targets, not measured specifications.
-
-## Adjacent projects
-
-[USBaudio-ESP32S3](https://github.com/techrote/USBaudio-ESP32S3), [FM-1-VIBEWARE](https://github.com/techrote/FM-1-VIBEWARE), [cyd-SYNTH-VIBEWARE](https://github.com/techrote/cyd-SYNTH-VIBEWARE), [FM-1-CYDaux](https://github.com/techrote/FM-1-CYDaux), [MachineHumanAudioCybersemiotics](https://github.com/techrote/MachineHumanAudioCybersemiotics). Reuse useful evidence and interoperable control formats, without requiring those projects as dependencies.
+Standalone S3 remains primary. Adjacent repositories are research references, not mandatory runtime dependencies. No distributed sensing system or active electronics were added to the native baseline. Follow [AGENTS.md](AGENTS.md) when extending the lab.

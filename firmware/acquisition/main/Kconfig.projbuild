@@ -1,0 +1,46 @@
+menu "SpatialCap acquisition candidate"
+
+config SPATIALCAP_CHANNEL_MASK
+    hex "Touch GPIO bitmask (bit n selects GPIO n)"
+    default 0x7f0
+    range 0x2 0x7ffe
+    help
+        FIELD-1: 0x10. FIELD-7: 0x7f0 (GPIO4..10).
+        FIELD-13 unshielded: 0x7ff6 (GPIO1,2,4..14).
+        GPIO3 is rejected unless audited.
+
+config SPATIALCAP_ALLOW_STRAP_GPIO3
+    bool "GPIO3 boot strap has been specifically audited"
+    default n
+
+config SPATIALCAP_PINOUT_AUDITED
+    bool "Actual board pin access and attached circuitry have been audited"
+    default n
+
+config SPATIALCAP_RESERVE_SHIELD_GPIO14
+    bool "Reserve GPIO14 for a separately reviewed shield specimen"
+    default n
+    help
+        Prevents using GPIO14 as sensing input. Does NOT enable driven shielding.
+
+config SPATIALCAP_PERIOD_MS
+    int "Requested scan start period (ms; not a measured sample rate)"
+    range 2 1000
+    default 10
+
+config SPATIALCAP_CHARGE_TIMES
+    int "Charge/discharge cycles per channel"
+    range 10 10000
+    default 500
+
+config SPATIALCAP_SCAN_TIMEOUT_MS
+    int "Full scan timeout (ms)"
+    range 10 2000
+    default 100
+
+config SPATIALCAP_QUEUE_DEPTH
+    int "Bounded raw frame queue depth"
+    range 2 64
+    default 16
+
+endmenu

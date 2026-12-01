@@ -1,0 +1,2 @@
+#pragma once
+#define SPATIALCAP_SOURCE_SHA "@SPATIALCAP_SOURCE_SHA@"
