@@ -50,6 +50,8 @@ def capture_lines(lines: Iterable[bytes], directory: str | Path, template: dict,
                     if validator.count or device_info is not None:
                         raise SessionError("device restarted/reconfigured; start a new session")
                     actual = record.get("acquisition", {})
+                    if not isinstance(actual, dict):
+                        raise SessionError("device acquisition configuration must be an object")
                     expected_order = [channel.get("gpio") for channel in manifest["channels"]]
                     if actual.get("channel_order") != expected_order:
                         raise SessionError("device GPIO order differs from session wiring manifest")
@@ -99,7 +101,7 @@ def capture_lines(lines: Iterable[bytes], directory: str | Path, template: dict,
 
 
 def capture_serial(port: str, directory: str | Path, template: dict, *, duration_s: float = 30,
-                   baud: int = 460800) -> dict:
+                   baud: int = 921600) -> dict:
     if not 0.1 <= duration_s <= 86_400 or not 9600 <= baud <= 4_000_000:
         raise ValueError("duration/baud outside bounded capture settings")
     if template.get("evidence_class") != "physical":
