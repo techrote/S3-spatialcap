@@ -140,7 +140,9 @@ jobs:
           retention-days: 30
 
   browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.56.1 supports this dependency set. ubuntu-latest moved to
+    # Ubuntu 26.04 and fails before browser installation with this pinned SDK.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -161,6 +163,7 @@ jobs:
       - name: Qualify browser UI, replay and AudioWorklet API
         env:
           SPATIALCAP_PLAYWRIGHT: ${{ github.workspace }}/.browser-tools/node_modules/playwright
+          SPATIALCAP_BROWSERS: chromium,firefox
           SPATIALCAP_AUDIO_SINK: PulseAudio-module-null-sink-no-acoustic-qualification
         run: node host/web/browser-smoke.mjs
       - uses: actions/upload-artifact@v4

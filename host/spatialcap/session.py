@@ -130,6 +130,8 @@ def validate_manifest(manifest: Any, *, complete: bool = True) -> dict[str, Any]
     if len(set(ids)) != len(ids):
         raise SessionError("channel IDs must be unique")
     geometry = manifest["geometry"]
+    if not isinstance(geometry.get("geometry_id"), str) or not geometry["geometry_id"]:
+        raise SessionError("geometry.geometry_id must be a nonempty string")
     if geometry.get("units") != "mm":
         raise SessionError("geometry must use explicit millimetres")
     electrodes = geometry.get("electrodes")
@@ -147,12 +149,15 @@ def validate_manifest(manifest: Any, *, complete: bool = True) -> dict[str, Any]
     if calibration is not None:
         if not isinstance(calibration, dict):
             raise SessionError("calibration must be an object")
-        for key in ("baseline", "noise_mad"):
+        for key in ("baseline", "noise_mad", "noise_sigma", "noise"):
             if key in calibration:
                 values = calibration[key]
                 if not isinstance(values, list) or len(values) != len(channels):
                     raise SessionError(f"calibration.{key} must match channel count")
-                if any(_finite(value, key) < 0 for value in values):
+                if key in ("noise_sigma", "noise"):
+                    for value in values:
+                        _finite(value, key, positive=True)
+                elif any(_finite(value, key) < 0 for value in values):
                     raise SessionError(f"calibration.{key} must be nonnegative")
     if complete:
         for key in ("raw_file", "raw_sha256", "frame_count"):

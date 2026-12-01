@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict
 from functools import partial
+import hashlib
 import http.server
 import json
 import math
@@ -125,6 +126,13 @@ def replay_session(source, output, *, method="centroid", filter_kind="one_euro",
               "software_git_sha": revision(), "method": method, "filter": filter_kind,
               "controls_sha256": sha256_file(destination / "controls.ndjson"), "source_summary": summary,
               "active_frames": active, "gesture_frames": states, "fault_frames": faults,
+              "calibration_input": {
+                  "selection": "supplied" if calibration is not None else "manifest",
+                  "baseline_present": pipeline.calibration.get("baseline") is not None,
+                  "declared_source_raw_sha256": pipeline.calibration.get("source_raw_sha256"),
+                  "canonical_data_sha256": hashlib.sha256(canonical_json(pipeline.calibration).encode("utf-8")).hexdigest(),
+                  "digest_scope": "selected calibration object as canonical UTF-8 JSON; not input-file bytes",
+              },
               "calibration_final": pipeline.calibrator.snapshot(), "physical_qualification": "NOT RUN"}
     json_output(destination / "replay.json", result)
     return result

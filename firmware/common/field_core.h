@@ -4,6 +4,11 @@
 #include "../control/spatialcap_control.h"
 #include <string.h>
 #include <math.h>
+#include <float.h>
+
+#if FLT_RADIX != 2 || DBL_MANT_DIG < 33
+#error "Calibration requires exact uint32 counts and half-count medians in double"
+#endif
 
 #define SC_CALIBRATION_FRAMES 32
 #define SC_MIDI_VOICES 4
@@ -14,7 +19,8 @@ typedef struct {
     bool ready, calibrating, seen_time;
     uint64_t last_us;
     uint32_t startup[SC_CALIBRATION_FRAMES][SC_MAX_CHANNELS];
-    float baseline[SC_MAX_CHANNELS], noise[SC_MAX_CHANNELS], signal[SC_MAX_CHANNELS];
+    double baseline[SC_MAX_CHANNELS];
+    float noise[SC_MAX_CHANNELS], signal[SC_MAX_CHANNELS];
     sc_features features;
     sc_one_euro filter;
     bool presence;
@@ -37,13 +43,15 @@ static inline void sc_field_silence(sc_field_t *s) {
 static inline void sc_field_request_calibration(sc_field_t *s) {
     s->ready = false; s->calibrating = true; s->collected = 0; sc_field_silence(s);
 }
-static inline float sc_median32(float *values) {
+/* Binary double preserves every uint32 input and the exact half-count median.
+ * Scratch remains fixed-size; conversion to float happens only after centering. */
+static inline double sc_median32(double *values) {
     for (unsigned i = 1; i < SC_CALIBRATION_FRAMES; ++i) {
-        float v = values[i]; unsigned j = i;
+        double v = values[i]; unsigned j = i;
         while (j && values[j - 1] > v) { values[j] = values[j - 1]; --j; }
         values[j] = v;
     }
-    return 0.5f * (values[15] + values[16]);
+    return 0.5 * (values[15] + values[16]);
 }
 static inline bool sc_field_update(sc_field_t *s, const uint32_t *raw,
                                    const bool *valid, const float (*positions)[3], uint64_t t_us) {
@@ -59,13 +67,13 @@ static inline bool sc_field_update(sc_field_t *s, const uint32_t *raw,
     if (s->calibrating) {
         memcpy(s->startup[s->collected++], raw, s->channels * sizeof(uint32_t));
         if (s->collected == SC_CALIBRATION_FRAMES) {
-            float scratch[SC_CALIBRATION_FRAMES];
+            double scratch[SC_CALIBRATION_FRAMES];
             for (unsigned i = 0; i < s->channels; ++i) {
-                for (unsigned j = 0; j < SC_CALIBRATION_FRAMES; ++j) scratch[j] = (float)s->startup[j][i];
+                for (unsigned j = 0; j < SC_CALIBRATION_FRAMES; ++j) scratch[j] = (double)s->startup[j][i];
                 s->baseline[i] = sc_median32(scratch);
                 for (unsigned j = 0; j < SC_CALIBRATION_FRAMES; ++j)
-                    scratch[j] = fabsf((float)s->startup[j][i] - s->baseline[i]);
-                s->noise[i] = fmaxf(2.0f, 1.4826f * sc_median32(scratch));
+                    scratch[j] = fabs((double)s->startup[j][i] - s->baseline[i]);
+                s->noise[i] = (float)fmax(2.0, 1.4826 * sc_median32(scratch));
             }
             s->ready = true; s->calibrating = false;
         }
@@ -74,7 +82,7 @@ static inline bool sc_field_update(sc_field_t *s, const uint32_t *raw,
     if (!s->ready || gap > 250000) { sc_field_silence(s); return true; }
     float peak_snr = 0, positive[SC_MAX_CHANNELS] = {0};
     for (unsigned i = 0; i < s->channels; ++i) {
-        float delta = (float)raw[i] - s->baseline[i];
+        float delta = (float)((double)raw[i] - s->baseline[i]);
         peak_snr = fmaxf(peak_snr, delta / s->noise[i]);
         positive[i] = delta > 3 * s->noise[i] ? delta : 0;
     }

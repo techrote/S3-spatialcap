@@ -86,7 +86,9 @@ class ControlPipeline:
         self.estimator = make_estimator(method, self.layout, training=training)
         self.filter = TimestampedFilter(filter_kind)
         self.gestures = GestureTracker()
-        self.calibration = calibration if calibration is not None else manifest.get("calibration", {})
+        # Missing and explicitly unknown calibration both require verified idle;
+        # the recording contract permits null without inventing a baseline.
+        self.calibration = calibration if calibration is not None else (manifest.get("calibration") or {})
         polarities = [channel.get("polarity", 1) for channel in manifest["channels"]]
         if len(set(polarities)) != 1:
             raise SessionError("this specimen requires common sensor polarity; normalize mixed hardware separately")

@@ -37,7 +37,7 @@ nonfinite samples, missing intervals, stale frames and presence transitions. It 
 finite-precision tolerances, not bit identity. A missing C compiler yields an explicit
 skipped test, not a build claim.
 
-This specimen is **host-compiled**, pending incorporation and timing in a physical
-device control loop. It does not change acquisition GPIOs, USB descriptors or console
-ownership. Nonlinear solvers, calibration, gestures and instruments remain separately
+This specimen is **host-compiled** and is incorporated in the separately cross-built
+[native USB MIDI candidate](../usb_midi/README.md). Physical device timing remains NOT RUN.
+The portable core itself does not own acquisition GPIOs, USB descriptors or consoles. Nonlinear solvers, calibration, gestures and instruments remain separately
 replaceable experiments; the C core is deliberately small.

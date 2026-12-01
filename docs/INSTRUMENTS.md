@@ -200,7 +200,7 @@ node host/web/test.mjs
 ```
 
 The browser-core suite checks deterministic synthetic fields, no-hand semantics,
-all six finite/audible reference DSP modes, stale release, distinct waveforms,
+all six finite, nonzero reference DSP modes, stale release, distinct waveforms,
 coordinate-free behavior, block-size independence, bounded memory and malformed
 replay. Python checks additionally cover MIDI coalescing, channel reuse,
 configuration messages, reconnect and exclusive file output.

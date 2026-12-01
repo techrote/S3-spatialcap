@@ -51,3 +51,11 @@ dependency. Immutable raw files and separate derived outputs remain the replay b
 Hosted build, deterministic synthetic tests, browser/audio rendering and generated MIDI are
 software evidence. Range, physical noise, scan rate, latency, grounding, shielding, XYZ accuracy,
 multi-hand separation and musical feel remain **NOT RUN** until a documented physical campaign.
+
+## Delivery checkpoint
+
+The implementation, comparative research and prepared physical campaign are described in
+[FIELD-INSTRUMENT-001-FINAL.md](FIELD-INSTRUMENT-001-FINAL.md). Published work remains
+on the mission branch in [draft PR #13](https://github.com/techrote/S3-spatialcap/pull/13).
+[Issue #12](https://github.com/techrote/S3-spatialcap/issues/12) tracks this mission.
+All hardware-related issues remain open until their physical evidence exists.

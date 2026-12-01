@@ -123,6 +123,8 @@ class BaselineCalibrator:
                 faults.append("stuck_channel_suspect")
         self._last_raw = values.copy()
         if self.baseline is None:
+            if stale_gap:
+                self._startup.clear()
             if verified_idle and np.all(mask):
                 self._startup.append(values.copy())
             else:

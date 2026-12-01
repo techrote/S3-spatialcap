@@ -44,7 +44,8 @@ typedef struct {
     uint64_t t_us;
     unsigned epoch;
     const char *state;
-    float baseline[CHANNELS], noise[CHANNELS];
+    double baseline[CHANNELS];  /* Preserve the core's exact half-count baseline. */
+    float noise[CHANNELS];
 } calibration_record;
 static touch_sensor_handle_t s_sensor;
 static touch_channel_handle_t s_channels[CHANNELS];

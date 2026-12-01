@@ -76,6 +76,19 @@ def test_invalid_startup_is_not_partially_certified():
     assert not r["ready"]
 
 
+def test_startup_restarts_after_timestamp_gap():
+    c = BaselineCalibrator(1, config=CalibrationConfig(startup_frames=4))
+    for i in range(3):
+        c.update([1000], i * 10000, verified_idle=True)
+    r = c.update([1200], 1000000, verified_idle=True)
+    assert not r["ready"] and r["startup_progress"] == 0.25
+    assert "timestamp_gap" in r["faults"]
+    for i in range(1, 4):
+        r = c.update([1200], 1000000 + i * 10000, verified_idle=True)
+    assert r["ready"]
+    np.testing.assert_array_equal(r["baseline"], [1200])
+
+
 def test_repeated_quantized_channel_is_suspicion_not_fabricated_failure():
     c = BaselineCalibrator(2, baseline=[1000, 1000], noise=[1, 1], config=CalibrationConfig(stuck_after_s=0.05))
     for i in range(10):

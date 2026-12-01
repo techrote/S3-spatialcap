@@ -9,7 +9,7 @@ import time
 import numpy as np
 
 from .calibration import BaselineCalibrator
-from .features import dual_field_controls
+from .features import dual_field_controls, extract_features
 from .filters import FILTER_KINDS, TimestampedFilter
 from .geometry import GEOMETRY_NAMES, geometry
 from .inference import (CentroidEstimator, LookupEstimator, ManifoldEstimator, NonlinearEstimator,
@@ -156,6 +156,63 @@ def dual_comparison():
             "warning": "Label permutation/source-count ambiguity remain even with a full-rank local six-parameter Jacobian."}
 
 
+def vector_control_comparison():
+    """Measure control sensitivity to declared nuisances without inventing XYZ truth."""
+    layout = geometry("field7")
+    model = FieldModel(layout)
+    rng = np.random.default_rng(SEED + 17)
+    points = rng.uniform([-80, -80, 25], [80, 80, 140], (64, 3))
+    cases = {}
+    for case in ("global_gain_half", "global_gain_double", "common_mode_25_percent",
+                 "per_channel_gain", "missing_channel", "extended_rotated_body"):
+        ratios, distances, centroids, entropy_changes, valid_fractions = [], [], [], [], []
+        for point in points:
+            reference = model.response([Hand(tuple(point))])
+            signal, valid = reference.copy(), np.ones(7, dtype=bool)
+            if case == "global_gain_half": signal *= 0.5
+            elif case == "global_gain_double": signal *= 2.0
+            elif case == "common_mode_25_percent": signal += reference.mean() * 0.25
+            elif case == "per_channel_gain": signal *= [0.65, 1.35, 0.8, 1.2, 0.9, 1.1, 1.0]
+            elif case == "missing_channel": valid[2] = False
+            else: signal = model.response([Hand(tuple(point), extent_mm=(45, 20, 10), yaw_rad=0.7)])
+            base = extract_features(reference, layout.positions)
+            altered = extract_features(signal, layout.positions, valid)
+            ratios.append(altered["strength"] / base["strength"])
+            distances.append(float(np.sum(np.abs(np.asarray(altered["proportions"]) - base["proportions"]))))
+            centroids.append(float(np.linalg.norm(np.asarray(altered["centroid"]) - base["centroid"])))
+            entropy_changes.append(abs(altered["entropy"] - base["entropy"]))
+            valid_fractions.append(altered["valid_fraction"])
+        cases[case] = {"samples": len(points), "strength_ratio_p50": _percentile(ratios, 50),
+                       "normalized_vector_l1_change_p50": _percentile(distances, 50),
+                       "normalized_vector_l1_change_p95": _percentile(distances, 95),
+                       "electrode_centroid_change_p50_model_mm": _percentile(centroids, 50),
+                       "entropy_absolute_change_p50": _percentile(entropy_changes, 50),
+                       "valid_fraction_p50": _percentile(valid_fractions, 50)}
+    return {"cases": cases, "seed": SEED + 17,
+            "conditions": "Clean positive deltas before thresholding/quantization; same 64 proxy positions per case",
+            "interpretation": "Normalized shape is invariant to ideal global gain. Absolute strength deliberately is not. Common mode, channel gain and failures alter the musical control.",
+            "warning": "Control displacement is not hand error or musical usability. Noise and thresholds break ideal invariances. No physical robustness is established."}
+
+
+def field13_ablation():
+    """Subsample one fixed forward response; do not silently change its coupling."""
+    model = FieldModel(geometry("field13"))
+    points = list(product((-50, 0, 50), (-50, 0, 50), (25, 70, 130)))
+    subsets = {"full13": list(range(13)), "grid12_without_reference": list(range(12)),
+               "distributed7": [0, 3, 4, 5, 7, 8, 11], "corners4": [0, 3, 8, 11], "single1": [5]}
+    rows = []
+    for name, channels in subsets.items():
+        forward = lambda point: model.response([Hand(tuple(point))])[channels]
+        results = [local_observability(forward, point, project_gain=True) for point in points]
+        conditions = [item["condition_number"] for item in results if item["rank"] == 3]
+        rows.append({"subset": name, "channel_indices": channels, "channels": len(channels),
+                     "full_rank_points": sum(item["rank"] == 3 for item in results), "points": len(points),
+                     "condition_p50_full_rank": _percentile(conditions, 50)})
+    return {"rows": rows, "gain": "unknown global amplitude projected out",
+            "interpretation": "Compare information lost by discarding channels of the same modeled layout. This does not predict physical scan-time savings or useful range.",
+            "reference": "Channel 12 is an ordinary modeled sensing electrode; it is not assumed immune to the body."}
+
+
 def filter_comparison():
     rows = []
     for rate in (25, 50, 100, 200):
@@ -240,6 +297,7 @@ def evaluate_lab(output, *, quick=False):
               "source_sha": revision(), "seed": SEED, "platform": platform.platform(), "numpy": np.__version__,
               "quick": bool(quick), "inference": inference_comparison(quick=quick),
               "geometry": geometry_comparison(), "dual": dual_comparison(), "filters": filter_comparison(),
+              "vector_controls": vector_control_comparison(), "field13_ablation": field13_ablation(),
               "calibration": calibration_comparison(), "budget": acquisition_budget(),
               "physical_gates": "NOT RUN", "disposition": "Draft/HOLD"}
     report = finite_json(report)
@@ -267,6 +325,16 @@ def _write_report(output, report):
     for name, row in report["geometry"]["geometries"].items():
         mode = row["unknown_gain"]
         lines.append(f"| {name} | {row['channels']} | {mode['full_rank_points']} / {mode['points']} | {fmt(mode['condition_p50_full_rank'])} |")
+    lines += ["", "## Raw-vector control sensitivity", "", report["vector_controls"]["conditions"], "",
+              "| Nuisance | Strength ratio | Normalized vector L1 change | Electrode centroid change (model mm) |",
+              "| --- | ---: | ---: | ---: | ---: |"]
+    for name, row in report["vector_controls"]["cases"].items():
+        lines.append(f"| {name} | {fmt(row['strength_ratio_p50'])} | {fmt(row['normalized_vector_l1_change_p50'])} | {fmt(row['electrode_centroid_change_p50_model_mm'])} |")
+    lines += ["", report["vector_controls"]["interpretation"], "", report["vector_controls"]["warning"], "",
+              "## FIELD-13 channel ablation", "", "Subsets of one fixed model, with unknown global gain projected out.", "",
+              "| Subset | Channels | Full rank / points | Median condition |", "| --- | ---: | ---: | ---: |"]
+    for row in report["field13_ablation"]["rows"]:
+        lines.append(f"| {row['subset']} | {row['channels']} | {row['full_rank_points']} / {row['points']} | {fmt(row['condition_p50_full_rank'])} |")
     lines += ["", "## Interpretation limits", "", "- The planar surrogate has an exact above/below mirror ambiguity without a half-space prior.",
               "- Two co-located equal sources alias one source at twice the amplitude in this additive model.",
               "- Confidence is heuristic. Model mismatch can remain inside calibration and produce a confident wrong answer.",
