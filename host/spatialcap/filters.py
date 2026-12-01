@@ -9,8 +9,8 @@ FILTER_KINDS = ("ema", "median", "one_euro", "alpha_beta", "kalman")
 
 
 def _timestamp(t_us):
-    if isinstance(t_us, bool) or not isinstance(t_us, (int, np.integer)) or t_us < 0:
-        raise ValueError("t_us must be a nonnegative integer")
+    if isinstance(t_us, bool) or not isinstance(t_us, (int, np.integer)) or not 0 <= t_us <= (1 << 63) - 1:
+        raise ValueError("t_us must be a nonnegative signed-64-bit integer")
     return int(t_us)
 
 
@@ -19,7 +19,9 @@ class TimestampedFilter:
 
     update returns an ndarray. Invalid channels return zero and never update from
     the bad measurement; callers must retain their validity mask. Missing intervals
-    longer than stale_us reset the channel rather than extrapolating indefinitely.
+    longer than stale_us reset all channels rather than extrapolating indefinitely.
+    A channel returning from an invalid sample starts fresh to avoid a derivative
+    spike from treating a multi-frame gap as one ordinary sample interval.
     """
     def __init__(self, kind="one_euro", *, tau_s=0.04, median_window=5,
                  min_cutoff=1.5, beta=0.025, derivative_cutoff=1.0,
@@ -61,7 +63,8 @@ class TimestampedFilter:
         self.v = np.zeros_like(values)
         self.dx = np.zeros_like(values)
         self.previous_raw = values.copy()
-        self.last_valid = np.where(mask, t_us, -self.stale_us - 1).astype(np.int64)
+        self.last_valid = np.where(mask, t_us, 0).astype(np.int64)
+        self.previous_valid = mask.copy()
         self.covariance = np.tile(np.diag([self.measurement_variance, 100.0]), (len(values), 1, 1))
         self.history = [deque([value] if ok else [], maxlen=self.window) for value, ok in zip(values, mask)]
         self.t_us = t_us
@@ -88,7 +91,7 @@ class TimestampedFilter:
         if t_us - self.t_us > self.stale_us:
             return self._initialize(values, mask, t_us, "stale_gap")
         dt = (t_us - self.t_us) * 1e-6
-        reset_channels = mask & (t_us - self.last_valid > self.stale_us)
+        reset_channels = mask & (~self.previous_valid | (t_us - self.last_valid > self.stale_us))
         for i in np.flatnonzero(reset_channels):
             self.x[i], self.v[i], self.dx[i], self.previous_raw[i] = values[i], 0.0, 0.0, values[i]
             self.covariance[i] = np.diag([self.measurement_variance, 100.0])
@@ -128,6 +131,7 @@ class TimestampedFilter:
                 self.x[i], self.v[i] = state
         self.previous_raw[mask] = values[mask]
         self.last_valid[mask] = t_us
+        self.previous_valid = mask.copy()
         self.t_us = t_us
         self.status = {"reset": bool(reset_channels.any()), "reason": "channel_reentry" if reset_channels.any() else "ok",
                        "valid_fraction": float(mask.mean())}

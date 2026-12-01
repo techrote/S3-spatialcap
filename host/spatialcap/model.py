@@ -6,12 +6,15 @@ Raw samples, environment state and body truth are returned separately.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from itertools import islice
 import math
 from typing import Iterable, Sequence
 
 import numpy as np
 
 from .geometry import Geometry
+
+MAX_BODIES = 4
 
 
 @dataclass(frozen=True)
@@ -22,12 +25,12 @@ class Hand:
     yaw_rad: float = 0.0
 
     def __post_init__(self):
-        if len(self.position_mm) != 3 or not all(math.isfinite(v) for v in self.position_mm):
-            raise ValueError("body position must be a finite three-vector")
-        if not math.isfinite(self.amplitude) or self.amplitude < 0:
-            raise ValueError("body amplitude must be finite and nonnegative")
-        if len(self.extent_mm) != 3 or not all(math.isfinite(v) and v >= 0 for v in self.extent_mm):
-            raise ValueError("body extent must be a nonnegative finite three-vector")
+        if len(self.position_mm) != 3 or not all(math.isfinite(v) and abs(v) <= 1e6 for v in self.position_mm):
+            raise ValueError("body position must be a finite three-vector within +/-1e6 model mm")
+        if not math.isfinite(self.amplitude) or not 0 <= self.amplitude <= 100:
+            raise ValueError("body amplitude must be within [0,100]")
+        if len(self.extent_mm) != 3 or not all(math.isfinite(v) and 0 <= v <= 1e4 for v in self.extent_mm):
+            raise ValueError("body extent must be a finite three-vector within [0,1e4]")
         if not math.isfinite(self.yaw_rad):
             raise ValueError("body yaw must be finite")
 
@@ -50,6 +53,8 @@ class ModelConfig:
             value = getattr(self, key)
             if not math.isfinite(value) or value <= 0:
                 raise ValueError(f"{key} must be finite and positive")
+        if self.amplitude_counts > 1e9 or self.reference_mm > 1e4 or not 0.1 <= self.softening_mm <= 1e4 or self.falloff_power > 8:
+            raise ValueError("response parameters exceed the bounded synthetic experiment domain")
         for key in ("cross_coupling", "common_mode_fraction"):
             if not 0 <= getattr(self, key) <= 1:
                 raise ValueError(f"{key} must be within [0,1]")
@@ -82,7 +87,9 @@ class FieldModel:
     def response(self, hands: Iterable[Hand]) -> np.ndarray:
         cfg = self.config
         total = np.zeros(self.geometry.channel_count, dtype=float)
-        for hand in hands:
+        for index, hand in enumerate(hands):
+            if index >= MAX_BODIES:
+                raise ValueError(f"at most {MAX_BODIES} body proxies are supported")
             centre = np.asarray(hand.position_mm, dtype=float)
             extents = np.asarray(hand.extent_mm, dtype=float)
             if np.any(extents):
@@ -122,10 +129,10 @@ class NoiseConfig:
     def __post_init__(self):
         for key in ("baseline_counts", "independent_std", "correlated_std", "random_walk_std_per_sqrt_second", "gain_std"):
             value = getattr(self, key)
-            if not math.isfinite(value) or value < 0:
-                raise ValueError(f"{key} must be finite and nonnegative")
-        if not math.isfinite(self.drift_counts_per_second):
-            raise ValueError("drift rate must be finite")
+            if not math.isfinite(value) or not 0 <= value <= 4294967295:
+                raise ValueError(f"{key} must be finite and within [0,2^32-1]")
+        if not math.isfinite(self.drift_counts_per_second) or abs(self.drift_counts_per_second) > 1e9:
+            raise ValueError("drift rate must be finite and within +/-1e9")
         if not 1 <= self.saturation_counts <= 4294967295:
             raise ValueError("saturation must fit unsigned raw counts")
         if self.polarity not in (-1, 1):
@@ -159,21 +166,23 @@ class FieldSimulator:
 
     def baseline_shift(self, counts: float | Sequence[float]) -> None:
         shift = np.broadcast_to(np.asarray(counts, dtype=float), (self.geometry.channel_count,))
-        if not np.all(np.isfinite(shift)):
-            raise ValueError("baseline shift must be finite")
+        if not np.all(np.isfinite(shift)) or np.any(np.abs(self._offset + shift) > 1e12):
+            raise ValueError("cumulative baseline shift must stay finite within +/-1e12 counts")
         self._offset += shift
 
     def frame(self, t_us: int, hands: Iterable[Hand] = (), *, invalid_channels: Iterable[int] = (),
               stuck_channels: dict[int, int] | None = None, drop: bool = False,
               velocity_mm_s: Sequence[float] | None = None) -> tuple[dict | None, dict]:
-        if not isinstance(t_us, int) or isinstance(t_us, bool) or t_us < 0:
-            raise ValueError("timestamp must be a nonnegative integer")
+        if not isinstance(t_us, int) or isinstance(t_us, bool) or not 0 <= t_us <= 2**63 - 1:
+            raise ValueError("timestamp must be a nonnegative int64")
         if self._last_us is not None and t_us <= self._last_us:
             raise ValueError("timestamps must be strictly increasing")
         dt = 0.0 if self._last_us is None else (t_us - self._last_us) / 1_000_000
         self._last_us = t_us
         self._walk += self.rng.normal(0, self.noise.random_walk_std_per_sqrt_second * math.sqrt(dt), self.geometry.channel_count)
-        hands = tuple(hands)
+        hands = tuple(islice(hands, MAX_BODIES + 1))
+        if len(hands) > MAX_BODIES:
+            raise ValueError(f"at most {MAX_BODIES} body proxies are supported")
         clean = self.model.response(hands)
         # Samples are time-offset by channel; one velocity proxy makes scan skew testable.
         if self.channel_skew_us and velocity_mm_s is not None:

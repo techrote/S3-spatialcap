@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1",
+  "geometry_id": "FIELD-3D-OPPOSED-6",
+  "units": "mm",
+  "coordinate_system": "right-handed x east y north z up",
+  "status": "proposed_not_measured",
+  "board_pinout_verified": false,
+  "description": "Proposed synthetic layout; board pinout not verified",
+  "shield_gpio": null,
+  "series_resistor_ohms": 510,
+  "electrodes": [
+    {
+      "id": "E0",
+      "gpio": 4,
+      "position_mm": [
+        -90.0,
+        0.0,
+        70.0
+      ],
+      "radius_mm": 20.0,
+      "group": "main"
+    },
+    {
+      "id": "E1",
+      "gpio": 5,
+      "position_mm": [
+        90.0,
+        0.0,
+        70.0
+      ],
+      "radius_mm": 20.0,
+      "group": "main"
+    },
+    {
+      "id": "E2",
+      "gpio": 6,
+      "position_mm": [
+        0.0,
+        -90.0,
+        70.0
+      ],
+      "radius_mm": 20.0,
+      "group": "main"
+    },
+    {
+      "id": "E3",
+      "gpio": 7,
+      "position_mm": [
+        0.0,
+        90.0,
+        70.0
+      ],
+      "radius_mm": 20.0,
+      "group": "main"
+    },
+    {
+      "id": "E4",
+      "gpio": 8,
+      "position_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius_mm": 20.0,
+      "group": "main"
+    },
+    {
+      "id": "E5",
+      "gpio": 9,
+      "position_mm": [
+        0.0,
+        0.0,
+        140.0
+      ],
+      "radius_mm": 20.0,
+      "group": "main"
+    }
+  ]
+}

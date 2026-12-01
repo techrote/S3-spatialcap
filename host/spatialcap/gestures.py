@@ -89,11 +89,15 @@ class GestureTracker:
     """
     def __init__(self, config=None):
         self.config = GestureConfig() if config is None else config
-        if not 16 <= self.config.history_capacity <= 1024:
+        if not isinstance(self.config.history_capacity, int) or not 16 <= self.config.history_capacity <= 1024:
             raise ValueError("history capacity must be 16..1024")
-        if any(value <= 0 for value in (self.config.hold_us, self.config.stale_us,
-                                        self.config.circle_window_us, self.config.event_cooldown_us)):
+        if any(not isinstance(value, int) or value <= 0 for value in (self.config.hold_us, self.config.stale_us,
+                  self.config.circle_window_us, self.config.event_cooldown_us, self.config.motion_dwell_us)):
             raise ValueError("gesture time intervals must be positive")
+        if any(not math.isfinite(value) or value <= 0 for value in (self.config.hold_speed,
+                  self.config.hold_relative_rate, self.config.sweep_speed,
+                  self.config.approach_relative_rate, self.config.circle_min_radius)):
+            raise ValueError("gesture thresholds must be finite and positive")
         self.motion = MotionTracker(stale_us=self.config.stale_us)
         self.history = deque(maxlen=self.config.history_capacity)
         self.state, self.candidate, self.candidate_since = "idle", None, None
@@ -148,6 +152,8 @@ class GestureTracker:
             return self._release(motion, "stale_gap")
         if features.get("centroid") is None:
             return self._release(motion, "no_centroid")
+        if motion["motion_reason"] == "inactive_or_invalid":
+            return self._release(motion, "invalid_features")
         if not motion["motion_valid"]:
             self.state = "present"
             return {**motion, "gesture": "present", "state": "present", "events": ["enter"],

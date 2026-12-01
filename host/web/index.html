@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101718">
+  <title>SpatialCap — Field Instrument Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SpatialCap home"><span class="brandmark">⌘</span> SPATIAL<span>CAP</span><small>FIELD INSTRUMENT LABORATORY</small></a>
+    <div class="header-right"><span class="tag" id="evidenceTag"><i></i> SYNTHETIC LAB</span><span class="revision">R01 / DRAFT</span></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">ELECTRIC FIELDS → MUSICAL STRUCTURES</p><h1>A field of possibilities.</h1><p class="intro-copy">Explore the vector. Shape the sound. Let the coordinates remain a question.</p></div>
+      <div class="audio-controls"><button id="audioStart" class="primary"><span aria-hidden="true">◖</span> Enable sound</button><button id="panic" class="quiet">Panic <kbd>Esc</kbd></button><label class="master-label" for="master">MASTER <input id="master" type="range" min="0" max="80" value="24" aria-label="Master volume"><output id="masterValue">24%</output></label></div>
+    </section>
+
+    <div class="workspace">
+      <div class="left-column">
+        <section class="field-panel panel" aria-label="Interactive field simulation">
+          <div class="panel-head"><div><span class="section-number">01</span><h2>The field</h2></div><div class="geometry-control"><label for="geometry">GEOMETRY</label><select id="geometry"><option value="FIELD-7">FIELD-7 · hexagon + centre</option><option value="FIELD-1">FIELD-1 · single electrode</option><option value="LINE-7">LINE-7 · linear array</option><option value="FIELD-3D">FIELD-3D · raised corners</option><option value="FIELD-DUAL">FIELD-DUAL · two clusters</option><option value="FIELD-13">FIELD-13 · dense array</option></select></div></div>
+          <div class="field-stage" id="stage" tabindex="0" aria-label="Drag to move a synthetic hand proxy. Arrow keys move it, Space toggles presence. Use the height slider for model height.">
+            <canvas id="field" aria-label="Electrodes, synthetic field intensity, centroid and trajectory"></canvas>
+            <div class="stage-top"><span class="tiny-label" id="stageMode">SIMULATED SELF-CAPACITANCE</span><span class="live-state" id="presence"><i></i> FIELD ACTIVE</span></div>
+            <div class="stage-title"><span id="instrumentIndex">INSTRUMENT 06</span><h3 id="stageInstrument">Direct Electrode</h3><p id="stageDescription">The vector is the instrument.</p></div>
+            <div class="legend"><span><i class="key-hand"></i> model hand</span><span><i class="key-centroid"></i> field centroid</span><span><i class="key-electrode"></i> electrode</span></div>
+            <div class="stage-hint" id="stageHint">Drag to disturb the field · arrow keys to move · Space for presence</div>
+          </div>
+          <div class="field-toolbar"><label for="height">MODEL HEIGHT <input id="height" type="range" min="15" max="180" value="65"><output id="heightValue">65 mm</output></label><button id="demo" class="pill selected" aria-pressed="true">◌ Autopilot</button><button id="handToggle" class="pill selected" aria-pressed="true">Hand present</button><button id="secondHand" class="pill" aria-pressed="false">+ Second proxy</button></div>
+          <div class="metrics">
+            <div><span>FIELD STRENGTH</span><strong id="strength">—</strong><small>arbitrary model counts</small></div>
+            <div><span>VECTOR ENTROPY</span><strong id="entropy">—</strong><small>distribution, 0–1</small></div>
+            <div><span>FIELD SPREAD</span><strong id="spread">—</strong><small>electrode-space mm</small></div>
+            <div><span>QUALITY HEURISTIC</span><strong id="confidence">—</strong><small>not positional accuracy</small></div>
+          </div>
+        </section>
+
+        <section class="vector-panel panel" aria-label="Raw channels and calibration">
+          <div class="panel-head"><div><span class="section-number">02</span><h2>Keep the raw vector</h2></div><span class="tiny-label" id="channelSummary">7 CHANNELS / BASELINE 10000</span></div>
+          <div class="channel-bars" id="channels"></div>
+          <div class="vector-bottom"><div><span class="tiny-label">MOTION STATE</span><span id="gesture" class="gesture-label">ORBIT</span><span id="motionDetail">synthetic trajectory</span></div><span class="tiny-label" id="frameStatus">FRAME 00000 · NO DROPS</span></div>
+        </section>
+
+        <section class="session-panel panel" aria-label="Recording and replay">
+          <div class="panel-head"><div><span class="section-number">03</span><h2>Capture the experiment</h2></div><span class="tiny-label">RAW FIRST / DERIVED SEPARATELY</span></div>
+          <div class="session-actions"><button id="record" class="quiet"><span class="record-dot"></span> Record simulation</button><button id="downloadRaw" class="quiet" disabled>↓ Raw NDJSON</button><button id="downloadManifest" class="quiet" disabled>↓ Manifest</button><button id="downloadTruth" class="quiet" disabled>↓ Model truth</button><button id="import" class="quiet">↗ Replay files</button><button id="live" class="quiet" hidden>Return to simulation</button></div>
+          <div class="replay-controls" id="replayControls" hidden><button id="replayPlay" class="pill">Pause replay</button><input type="range" id="replaySeek" min="0" max="1000" value="0" aria-label="Replay position"><span id="replayTime">0:00 / 0:00</span></div>
+          <p id="sessionStatus" class="session-status" role="status">A bounded synthetic take preserves raw frames, channel order and the exact model configuration.</p>
+        </section>
+      </div>
+
+      <aside class="foundry panel" aria-label="Instrument foundry">
+        <div class="panel-head"><div><span class="section-number">↗</span><h2>Instrument foundry</h2></div><span class="tiny-label">6 VOICES</span></div>
+        <div class="instrument-list" id="instruments"></div>
+        <section class="mapping"><div class="eyebrow">WHAT THE FIELD BECOMES</div><h3 id="mappingTitle">Direct Electrode Synth</h3><p id="mappingText"></p><dl id="mappingList"></dl><div class="mapping-note" id="mappingNote">No XYZ reconstruction.</div></section>
+        <div class="memory-controls" id="memoryControls" hidden><button class="pill" data-memory="record">Record</button><button class="pill" data-memory="play">Loop</button><button class="pill" data-memory="layer">Layer</button><button class="pill" data-memory="clear">Clear</button></div>
+        <div class="research-note"><span>AN INSTRUMENT, AN EXPERIMENT</span><p>This is a bounded response model. It demonstrates control and sound; it cannot establish real sensing range, noise, tracking accuracy or musical feel.</p><a href="https://github.com/techrote/S3-spatialcap/blob/renaissance/field-instrument-001/docs/INSTRUMENTS.md" target="_blank" rel="noopener">Read the instrument notes ↗</a></div>
+      </aside>
+    </div>
+    <footer><span>S3-SPATIALCAP · FIELD-INSTRUMENT-RENAISSANCE-001</span><span>ESP32-S3 hardware qualification: <b>NOT RUN</b></span></footer>
+  </main>
+
+  <dialog id="importDialog">
+    <form method="dialog"><button class="close-dialog" aria-label="Close import dialog">×</button></form>
+    <p class="eyebrow">IMMUTABLE INPUT / LOCAL PROCESSING</p><h2>Replay a field session</h2><p>Choose a v0.2 manifest and its raw v0.1 NDJSON file. The SHA256 is checked before playback. Files stay in your browser.</p>
+    <label class="file-label">SESSION MANIFEST <input id="manifestFile" type="file" accept=".json"></label>
+    <label class="file-label">RAW FRAMES <input id="rawFile" type="file" accept=".ndjson,.jsonl,.txt"></label>
+    <p class="session-status">Maximum 20 MiB / 100,000 frames. Without a recorded baseline, raw channels remain viewable and musical output stays inactive.</p>
+    <button id="loadReplay" class="primary">Validate & replay</button><p id="importError" role="alert"></p>
+  </dialog>
+  <noscript>This local field laboratory requires JavaScript. Python capture/replay tools remain available from the repository.</noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

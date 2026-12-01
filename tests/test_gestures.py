@@ -89,3 +89,11 @@ def test_stale_active_frame_releases_and_restarts_cleanly():
     assert result["gesture"] not in ("circle", "hold", "stab")
     with pytest.raises(ValueError):
         tracker.update(feature(), 1_000_000)
+
+
+def test_malformed_active_features_release_instead_of_entering():
+    tracker = GestureTracker()
+    tracker.update(feature(), 0)
+    bad = feature(x=float("nan"))
+    result = tracker.update(bad, 10_000)
+    assert result["gesture"] == "idle" and result["events"] == ["release"]

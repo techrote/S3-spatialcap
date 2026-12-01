@@ -19,10 +19,10 @@ class Electrode:
     group: str = "main"
 
     def __post_init__(self):
-        if len(self.position_mm) != 3 or not all(math.isfinite(v) for v in self.position_mm):
-            raise ValueError("electrode position must be a finite three-vector")
-        if not math.isfinite(self.radius_mm) or self.radius_mm <= 0:
-            raise ValueError("electrode radius must be positive")
+        if len(self.position_mm) != 3 or not all(math.isfinite(v) and abs(v) <= 1e6 for v in self.position_mm):
+            raise ValueError("electrode position must be finite and within +/-1e6 model mm")
+        if not math.isfinite(self.radius_mm) or not 0 < self.radius_mm <= 1e4:
+            raise ValueError("electrode radius must be within (0,1e4]")
         if self.gpio is not None and self.gpio not in range(1, 15):
             raise ValueError("ESP32-S3 touch GPIO must be 1..14")
 

@@ -30,9 +30,9 @@ cross-coupling. The API never reports hand identities or separate six-axis coord
 | Method | Meaning of output | Cost and calibration | Rejection/limitation |
 | --- | --- | --- | --- |
 | `CentroidEstimator` | Weighted electrode coordinate | O(N), no fitted calibration | No-signal rejection; labelled electrode centroid, not hand XYZ |
-| `LookupEstimator` | Inverse-distance interpolation between labelled calibration samples | O(MN), up to 4,096 training rows, k <= 32 | Rejects distant observations, insufficient valid channels and conflicting near-identical labels |
+| `LookupEstimator` | Inverse-distance interpolation between labelled calibration samples | O(MN), up to 4,096 training rows, k <= 32 | Rejects distant observations, calibration-strength extrapolation, insufficient valid channels and conflicting near-identical labels |
 | `RidgeEstimator` | Regularized linear regression from log response to calibration coordinates | O(N) prediction plus O(MN) calibration-domain gate | Requires all fitted channels, rejects response/coordinate extrapolation and calibration aliases |
-| `NonlinearEstimator` | Best point-proxy candidate for caller-supplied forward model | At most 32 starts × 100 iterations; default 9 × 24 | Rejects poor residual, distant equivalent minima and deficient local rank; flags boundary candidates |
+| `NonlinearEstimator` | Best point-proxy candidate for caller-supplied forward model | At most 32 starts × 100 iterations; default 9 × 24 | Rejects poor residual, ambiguous minima, deficient rank, ill-conditioning, unconverged optimization and boundary-constrained candidates |
 | `ManifoldEstimator` | PCA axes of normalized field proportions | At most three control axes; O(Nd) prediction | Never emits XYZ; rejects missing channels and excessive projection/residual excursions |
 
 LUT and ridge use `log1p(signal / channel_scale)`, with scales derived from the training
@@ -40,6 +40,10 @@ set. This preserves relative shape and overall strength while reducing extreme c
 dominance. Lookup weights are inverse-square distances in this response space. Its
 reported residual is RMS log-response distance, and `neighbor_spread_mm` is disagreement
 among neighboring labels. These are diagnostic quantities, not physical error bars.
+Calibration-strength support is checked on the valid channel subset: predictions below
+75% of the minimum training strength or above 135% of its maximum are rejected. Those
+margins are declared heuristics, not a sensing range criterion. Body-gain shifts outside
+that support require broader calibration or an explicit nuisance-gain model.
 
 Ridge's reported training RMSE is an in-sample fit diagnostic. It is **not validation
 accuracy**. The estimator checks calibration-domain distance before predicting and will
@@ -52,6 +56,22 @@ confounding visible. Local observability then projects out the gain direction be
 reporting conditioning. The solver may still be confidently wrong when the forward
 model is wrong. Comparison must include extended bodies, gain shifts, coupling and
 multiple hands, not only the exact model used for fitting.
+
+The final iterate receives a first-order stationarity check on a dimensionless projected
+gradient. Exhausting the iteration budget never counts as convergence by itself.
+`optimizer_converged`, `optimizer_gradient_norm`, iteration counts and full forward-call
+counts expose this distinction. By default, a candidate within 1% of a search-box edge
+or gain interval edge produces no position. `allow_boundary=True` is an explicit research
+override and retains the boundary diagnostics.
+
+`weakest_response_singular_per_model_mm` exposes absolute local sensitivity in normalized
+response units. `residual_position_scale_model_mm` divides the per-channel RMS fitting
+residual by that weakest sensitivity. It describes how a local residual-sized response
+perturbation could move a model coordinate; it is **not** a measured accuracy, confidence
+interval or model-bias bound. It reduces the heuristic confidence for locally insensitive
+responses. A small fitting residual can still hide systematic bias or exact aliases.
+Every nonlinear candidate records its single-source, transfer, search-volume and gain
+assumptions in machine-readable fields.
 
 All `confidence` values are **heuristic quality scores, not calibrated probabilities**.
 They combine applicable coverage, residual, neighbor disagreement or model conditioning.
@@ -84,9 +104,15 @@ random neighboring frames from one trajectory as independent train/test sessions
 ## Geometry and observability
 
 `local_observability(forward, point, step=1, normalize=True, project_gain=False)` computes
-a finite-difference response Jacobian and its singular values. `rank` uses a relative
-threshold of 1e-6 with an absolute floor of 1e-12. `condition_number` is null when the
-parameter dimension is not locally identifiable. The weakest right-singular direction
+a finite-difference response Jacobian and its singular values. Central differences are
+computed at `step` and `step/2`, with Richardson refinement removing their leading
+truncation term. `rank` uses the largest of a relative threshold of 1e-6, an absolute floor
+of 1e-12 and the observed derivative-refinement discrepancy. This prevents a collinear
+radial model from acquiring a false third dimension through finite-difference error.
+`derivative_uncertainty_norm`, `rank_cutoff` and both steps are retained. This discrepancy
+is a numerical diagnostic, not a physical noise estimate or rigorous global error bound.
+`condition_number` is null when the parameter dimension is not numerically resolved.
+The weakest right-singular direction
 identifies the modeled parameter combination with the least response change.
 
 All parameter axes need comparable units. Conditioning changes when coordinates are
@@ -102,6 +128,8 @@ The regression tests retain three important counterexamples:
   both half-spaces gives two minima; the nonlinear estimator abstains.
 - Swapping two identical hand proxies leaves a summed response unchanged. Coincident
   hands collapse a nominal six-parameter Jacobian to at most three independent axes.
+  Two co-located unit-gain sources are exactly one source at gain two; the tests retain
+  the high-quality but source-count-wrong fit as an unavoidable observational alias.
 
 FIELD-3D, opposing planes and denser arrays can be compared with the same diagnostic.
 More channels or full local rank do not establish physical tracking. In particular,
@@ -133,7 +161,9 @@ with a Joseph covariance update for numerical stability. The constant-velocity/n
 assumptions are testable modeling choices, not facts about native touch sensing.
 
 `HysteresisGate` separates activation and release thresholds, with independent dwell
-times. Invalid/stale input releases presence immediately. Compare filters on stationary
+times. Invalid/stale input releases presence immediately. A channel returning from an
+invalid sample reinitializes its filter, avoiding a derivative spike across missing data.
+Compare filters on stationary
 noise, steps, ramps, reversals and missing samples. Report known synthetic delay versus
 the fixture's truth separately from any future acquisition/USB/audio latency.
 

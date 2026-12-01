@@ -55,9 +55,13 @@ static void print_metadata(void)
     for (size_t i = 0; i < 32; ++i) {
         snprintf(elf_sha + i * 2, 3, "%02x", app->app_elf_sha256[i]);
     }
-    const char *transport = "uart0-921600-8n1";
+    char transport[64];
 #if CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG
-    transport = "usb-serial-jtag-not-otg-midi";
+    snprintf(transport, sizeof(transport), "usb-serial-jtag-not-otg-midi");
+#elif CONFIG_ESP_CONSOLE_UART
+    snprintf(transport, sizeof(transport), "uart%d-%d-8n1", CONFIG_ESP_CONSOLE_UART_NUM, CONFIG_ESP_CONSOLE_UART_BAUDRATE);
+#else
+#error "Use the documented UART or USB Serial/JTAG raw transport"
 #endif
     printf("{\"record_type\":\"device_info\",\"schema_version\":\"0.2\","
            "\"firmware\":{\"name\":\"spatialcap-acquisition\",\"git_sha\":\"%s\","

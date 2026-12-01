@@ -103,3 +103,18 @@ def test_shield_scenario_can_reduce_signal_without_guaranteeing_benefit():
 def test_invalid_model_parameters_rejected(kwargs):
     with pytest.raises(ValueError):
         ModelConfig(**kwargs)
+
+
+def test_model_capacity_and_numeric_domain_are_bounded():
+    model = FieldModel(geometry("field13"))
+    with pytest.raises(ValueError):
+        model.response([Hand((0, 0, 50))] * 5)
+    with pytest.raises(ValueError):
+        Hand((float("inf"), 0, 50))
+    with pytest.raises(ValueError):
+        Hand((0, 0, 50), amplitude=1e308)
+    extreme = model.response([Hand((0, 0, 0), amplitude=100)] * 4)
+    assert np.all(np.isfinite(extreme)) and np.all(extreme >= 0)
+    simulator = FieldSimulator(geometry("field1"))
+    with pytest.raises(ValueError):
+        simulator.baseline_shift(1e308)

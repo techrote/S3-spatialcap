@@ -51,6 +51,24 @@ def test_kalman_covariance_stays_positive():
         assert np.min(np.linalg.eigvalsh(filt.covariance)) >= -1e-12
 
 
+@pytest.mark.parametrize("kind", FILTER_KINDS)
+def test_invalid_channel_reentry_does_not_invent_a_derivative(kind):
+    filt = TimestampedFilter(kind)
+    filt.update([10], 0)
+    filt.update([1000], 10_000, [False])
+    assert filt.update([50], 20_000).tolist() == [50]
+    assert filt.status["reason"] == "channel_reentry"
+
+
+def test_64_bit_time_end_does_not_wrap_invalid_channel_age():
+    filt = TimestampedFilter()
+    maximum = (1 << 63) - 1
+    filt.update([0], maximum - 20_000, [False])
+    assert filt.update([50], maximum - 10_000).tolist() == [50]
+    with pytest.raises(ValueError):
+        filt.update([50], maximum + 1)
+
+
 def test_gate_has_hysteresis_dwell_and_stale_release():
     gate = HysteresisGate(10, 5, on_us=20_000, off_us=30_000)
     assert not gate.update(11, 0)
