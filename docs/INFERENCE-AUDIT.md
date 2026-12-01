@@ -12,7 +12,7 @@ ESP32-S3 sensing performance.
 
 ## The important failure
 
-Fitting an unknown global response gain improved the matched-model inverse but also
+Fitting an unknown global response gain improved the gain-shift fixture but also
 let the initial solver return plausible coordinates for every tested out-of-volume
 sample. Its accepted median error was **168.245 model mm**, even though median relative
 fitting residual was only **0.0576**. Forty-nine of those 64 candidates already touched
