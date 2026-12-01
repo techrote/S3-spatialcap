@@ -22,17 +22,19 @@ class CalibrationConfig:
     maximum_count: int = 4294967295
 
     def __post_init__(self):
-        if not 4 <= self.startup_frames <= 4096:
+        if not isinstance(self.startup_frames, int) or isinstance(self.startup_frames, bool) or not 4 <= self.startup_frames <= 4096:
             raise ValueError("startup_frames must be within 4..4096")
         for key in ("noise_floor", "presence_sigma", "release_sigma", "idle_tau_s", "shift_sigma", "stale_after_s", "stuck_after_s"):
             if not math.isfinite(getattr(self, key)) or getattr(self, key) <= 0:
                 raise ValueError(f"{key} must be finite and positive")
         if self.release_sigma >= self.presence_sigma:
             raise ValueError("release threshold must be below presence threshold")
-        if self.polarity not in (-1, 1):
+        if isinstance(self.polarity, bool) or self.polarity not in (-1, 1):
             raise ValueError("polarity must be +1 or -1")
-        if not 1 <= self.maximum_count <= 4294967295:
+        if not isinstance(self.maximum_count, int) or isinstance(self.maximum_count, bool) or not 1 <= self.maximum_count <= 4294967295:
             raise ValueError("maximum count must fit uint32")
+        if not 1e-6 <= self.noise_floor <= self.maximum_count:
+            raise ValueError("noise floor must be within [1e-6, maximum_count]")
 
 
 class BaselineCalibrator:
@@ -47,17 +49,19 @@ class BaselineCalibrator:
     def __init__(self, channel_count: int, *, baseline: Sequence[float] | None = None,
                  noise: Sequence[float] | None = None, gains: Sequence[float] | None = None,
                  config: CalibrationConfig | None = None):
-        if not 1 <= channel_count <= 14:
+        if not isinstance(channel_count, int) or isinstance(channel_count, bool) or not 1 <= channel_count <= 14:
             raise ValueError("channel count must be within 1..14")
         self.channel_count = channel_count
         self.config = config or CalibrationConfig()
         self.gains = self._vector(gains if gains is not None else np.ones(channel_count), "gains")
-        if np.any(self.gains <= 0):
-            raise ValueError("normalization gains must be positive")
+        if np.any(self.gains <= 0) or np.any(self.gains > 1e6):
+            raise ValueError("normalization gains must be within (0,1e6]")
         self.baseline = None if baseline is None else self._vector(baseline, "baseline")
+        if self.baseline is not None and (np.any(self.baseline < 0) or np.any(self.baseline > self.config.maximum_count)):
+            raise ValueError("baseline outside configured count range")
         self.noise = self._vector(noise if noise is not None else np.full(channel_count, self.config.noise_floor), "noise")
-        if np.any(self.noise <= 0):
-            raise ValueError("noise estimates must be positive")
+        if np.any(self.noise <= 0) or np.any(self.noise > self.config.maximum_count):
+            raise ValueError("noise estimates must be within (0, maximum_count]")
         self.noise = np.maximum(self.noise, self.config.noise_floor)
         self._startup: deque[np.ndarray] = deque(maxlen=self.config.startup_frames)
         self._last_us: int | None = None
@@ -91,17 +95,18 @@ class BaselineCalibrator:
         values = self._vector(raw, "raw")
         if np.any(values < 0) or np.any(values > 4294967295):
             raise ValueError("raw values outside unsigned count range")
-        if not isinstance(t_us, int) or isinstance(t_us, bool) or t_us < 0:
-            raise ValueError("timestamp must be a nonnegative integer")
+        if not isinstance(t_us, int) or isinstance(t_us, bool) or not 0 <= t_us <= 2**63 - 1:
+            raise ValueError("timestamp must be a nonnegative int64")
         if self._last_us is not None and t_us <= self._last_us:
             raise ValueError("timestamps must be strictly increasing")
         dt = 0.0 if self._last_us is None else (t_us - self._last_us) / 1_000_000
         stale_gap = self._last_us is not None and dt > self.config.stale_after_s
-        self._last_us = t_us
-        mask = np.ones(self.channel_count, dtype=bool) if valid is None else np.asarray(valid, dtype=bool)
-        if mask.shape != (self.channel_count,):
-            raise ValueError("validity vector must match channel count")
+        mask = np.ones(self.channel_count, dtype=bool) if valid is None else np.asarray(valid)
+        if mask.shape != (self.channel_count,) or mask.dtype != np.bool_:
+            raise ValueError("validity vector must contain booleans matching channel count")
         mask = mask.copy()
+        # Commit the timestamp only after validating the complete input frame.
+        self._last_us = t_us
         faults = []
         saturation = (values <= 0) | (values >= self.config.maximum_count)
         mask &= ~saturation
@@ -167,6 +172,8 @@ class BaselineCalibrator:
     def snapshot(self) -> dict:
         return {"method": "verified-idle-median-mad-v1", "epoch": self.calibration_epoch,
                 "baseline": None if self.baseline is None else self.baseline.tolist(),
-                "noise": self.noise.tolist(), "gains": self.gains.tolist(),
+                "noise_sigma": self.noise.tolist(), "noise": self.noise.tolist(),
+                "noise_alias_note": "noise is retained for pre-integration callers; new sessions use noise_sigma",
+                "gains": self.gains.tolist(),
                 "polarity": self.config.polarity,
                 "authority": "operator-verified idle required; quiet hand is not automatically identifiable"}

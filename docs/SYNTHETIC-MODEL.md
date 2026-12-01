@@ -92,6 +92,11 @@ Exactly repeated counts yield `stuck_channel_suspect` only when other channels v
 Quantization can cause repeats, so this flag does not fabricate confirmed failure.
 Zero/saturated counts, invalid channels and timestamp gaps remain explicit. A gap releases
 active output for reacquisition. Calibration snapshots are derived metadata, never raw edits.
+They preserve the count-domain noise standard deviation as `noise_sigma` (`noise` remains
+a compatibility alias). Metadata bounds prevent a corrupted baseline or normalization gain
+from producing infinite control values: baselines/noise stay within the configured count
+range, gain is at most 1e6 and the noise floor is at least 1e-6 counts. These are numerical
+limits, not measured sensor properties. Rejected frames do not advance calibration time.
 
 ## Reproduction
 

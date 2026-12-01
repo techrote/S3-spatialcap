@@ -57,5 +57,14 @@ test('Malformed controls panic and memory remains bounded',()=>{
   assert.equal(synth.control(makeControl({proportions:[NaN]})),false);assert.equal(synth.tapeCount,0);
   assert.throws(()=>synth.process(new Float32Array(8193),new Float32Array(8193)));
 });
+test('Explicit stale heartbeats clear every persistent mode',()=>{
+  for(const mode of ['field-resonator','orbital-hand','gesture-memory']){
+    const synth=new FieldSynth(8000);synth.setMode(mode);synth.control(makeControl());
+    const l=new Float32Array(800),r=new Float32Array(800);synth.process(l,r);synth.control(makeControl({t_us:100000}));
+    if(mode==='gesture-memory')synth.memoryAction('play');
+    for(let i=0;i<6;i++){synth.control(makeControl({t_us:200000+i*100000,stale:true}));synth.process(l,r);}
+    assert(Math.max(...l.map(Math.abs))<1e-7);assert.equal(synth.tapeCount,0);assert(synth.orbitEnergy.every(v=>v===0));assert(synth.resRe.every(v=>v===0));
+  }
+});
 assert.equal(await sha256('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');checks++;
 console.log(`${checks} browser-core checks passed; no physical audio or sensing claim.`);

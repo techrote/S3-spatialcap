@@ -50,6 +50,16 @@ def test_stale_timeout_and_reconnect_never_replay_old_notes():
     assert not any(e.data[0] & 0xF0 == 0x90 for e in controller.reconnect(200_001))
 
 
+def test_reconfiguring_a_zone_clears_local_voice_lifecycle():
+    controller = MPEController()
+    controller.update(voice(0))
+    events = controller.configure(10_000)
+    assert any(e.data[0] == 0x81 for e in events)
+    assert not controller.voices
+    events = controller.update(voice(20_000))
+    assert any(e.data[0] == 0x91 for e in events)
+
+
 def test_vector_has_no_position_dependency_and_bounded_channels():
     controller = MPEController(member_channels=(1, 2, 3))
     events = controller.update({"t_us": 0, "active": True, "strength": 1000, "proportions": [1 / 13] * 13})

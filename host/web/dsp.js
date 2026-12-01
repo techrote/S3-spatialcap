@@ -29,6 +29,7 @@ export class FieldSynth {
     const center = c.centroid ?? [0, 0, 0], velocity = c.velocity ?? [0, 0, 0];
     if (!Array.isArray(center) || center.length < 2 || !center.every(Number.isFinite) || !Array.isArray(velocity) || !velocity.every(Number.isFinite) || !Number.isFinite(c.t_us)) { this.panic(); return false; }
     for (const key of ['confidence', 'entropy', 'spread']) if (c[key] !== undefined && !Number.isFinite(c[key])) { this.panic(); return false; }
+    if (c.stale) { this.lastControl = c.t_us; this.panic(); return true; }
     if (this.lastControl !== null && c.t_us < this.lastControl) this.panic();
     const dt = this.lastControl === null ? .016 : clamp((c.t_us - this.lastControl) / 1e6, 0, .1);
     const oldLevel = this.target[0], wasActive = this.active;

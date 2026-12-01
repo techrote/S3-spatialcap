@@ -93,3 +93,33 @@ def test_thirteen_channel_and_no_hand_control():
     assert not engine.render(400).any()
     engine.update(control(100_000, channels=13))
     assert engine.render(400).any()
+
+
+def test_render_bounds_are_checked_before_audio_work():
+    from itertools import repeat
+
+    with pytest.raises(ValueError, match="control count"):
+        render_session(repeat(control()))
+    with pytest.raises(ValueError, match="ten minutes"):
+        render_session([control(), control(1_000_000_000), control(10_000)])
+    with pytest.raises(ValueError, match="increase"):
+        render_session([control(), control()])
+    with pytest.raises(ValueError, match="integer timestamps"):
+        render_session([control(t_us=True)])
+
+
+@pytest.mark.parametrize("name", ("field-resonator", "orbital-hand", "gesture-memory"))
+def test_explicit_stale_heartbeats_cannot_sustain_persistent_modes(name):
+    engine = InstrumentEngine(name, 8000)
+    engine.update(control())
+    engine.render(800)
+    engine.update(control(100_000))
+    if name == "gesture-memory":
+        engine.memory_command("play")
+    for index in range(60):
+        engine.update(control(110_000 + index * 10_000, stale=True))
+        tail = engine.render(80)
+    assert np.max(np.abs(tail)) < 1e-7
+    assert not engine.memory_play
+    assert not engine.orbit_energy.any()
+    assert not engine.resonators.any()

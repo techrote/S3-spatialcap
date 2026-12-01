@@ -13,4 +13,9 @@ artifacts/
 *.mid
 *.png
 *.zip
+*.egg-info/
+pip-*/
+.browser-tools/
+.env
+.env.*
 

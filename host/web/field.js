@@ -154,6 +154,7 @@ export function validateReplay(manifest, rawText) {
   return {frames, positions: electrodes.map(e => e.position_mm.slice()), baseline: baseline?.slice() ?? null, gaps};
 }
 export async function sha256(data) {
+  if (!globalThis.crypto?.subtle) throw new Error('SHA256 verification requires localhost or HTTPS');
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), v => v.toString(16).padStart(2, '0')).join('');

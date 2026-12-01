@@ -82,3 +82,49 @@ def test_repeated_quantized_channel_is_suspicion_not_fabricated_failure():
         r = c.update([1100, 1100 + i % 2], i * 10000)
     assert "stuck_channel_suspect" in r["faults"]
     assert np.all(r["valid"])
+
+
+def test_serialized_calibration_preserves_noise_and_control_on_reload():
+    import json
+    original = BaselineCalibrator(2, baseline=[1000, 1100], noise=[8, 12], gains=[2, 0.5])
+    saved = json.loads(json.dumps(original.snapshot()))
+    restored = BaselineCalibrator(2, baseline=saved["baseline"], noise=saved["noise_sigma"], gains=saved["gains"])
+    assert saved["noise"] == saved["noise_sigma"]
+    for i, raw in enumerate(([1003, 1105], [1100, 1300], [1001, 1100])):
+        a, b = original.update(raw, i * 10000), restored.update(raw, i * 10000)
+        assert a["active"] == b["active"]
+        np.testing.assert_array_equal(a["signal"], b["signal"])
+        np.testing.assert_array_equal(a["noise"], b["noise"])
+
+
+def test_malformed_mask_does_not_advance_calibration_state():
+    c = BaselineCalibrator(2, baseline=[1000, 1000])
+    c.update([1000, 1000], 0)
+    for invalid in ([True], [1, 0], ["false", "true"]):
+        with pytest.raises(ValueError):
+            c.update([1100, 1200], 10000, valid=invalid)
+    result = c.update([1100, 1200], 10000, valid=[True, True])
+    assert result["active"]
+    np.testing.assert_array_equal(result["signal"], [100, 200])
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"gains": [1e308]}, {"baseline": [1e308]}, {"baseline": [-1]},
+    {"noise": [1e308]}, {"config": CalibrationConfig(maximum_count=100), "baseline": [101]},
+])
+def test_calibration_rejects_unbounded_metadata(kwargs):
+    with pytest.raises(ValueError):
+        BaselineCalibrator(1, **kwargs)
+
+
+def test_extreme_accepted_metadata_stays_finite():
+    c = BaselineCalibrator(1, baseline=[0], noise=[1e-6], gains=[1e6],
+                           config=CalibrationConfig(noise_floor=1e-6))
+    result = c.update([4294967294], 2**63 - 1)
+    assert np.all(np.isfinite(result["signal"])) and result["active"]
+    with pytest.raises(ValueError):
+        CalibrationConfig(noise_floor=1e-320)
+    with pytest.raises(ValueError):
+        CalibrationConfig(startup_frames=4.5)
+    with pytest.raises(ValueError):
+        BaselineCalibrator(True)

@@ -21,7 +21,7 @@ class MidiEvent:
     def __post_init__(self):
         if type(self.t_us) is not int or self.t_us < 0:
             raise ValueError("MIDI timestamp must be a nonnegative integer")
-        if not self.data or not 0x80 <= self.data[0] <= 0xEF:
+        if not self.data or type(self.data[0]) is not int or not 0x80 <= self.data[0] <= 0xEF:
             raise ValueError("only channel voice messages are supported")
         expected = 2 if self.data[0] & 0xF0 in (0xC0, 0xD0) else 3
         if len(self.data) != expected or any(type(v) is not int or not 0 <= v <= 127 for v in self.data[1:]):
@@ -101,7 +101,10 @@ class MPEController:
 
     def configure(self, t_us=0):
         self._clock(t_us)
-        events = self._rpn(t_us, 0, 6, len(self.member_channels))
+        # A receiver may release notes when its zone is configured again.
+        # Clear matching local voice state before reconfiguration as well.
+        events = self.panic(t_us) if self.voices else []
+        events += self._rpn(t_us, 0, 6, len(self.member_channels))
         events += self._rpn(t_us, 0, 0, 2, 0)
         for channel in self.member_channels:
             events += self._rpn(t_us, channel, 0, self.pitch_bend_range, 0)

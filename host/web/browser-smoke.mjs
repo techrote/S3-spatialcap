@@ -24,8 +24,9 @@ if(server)await new Promise(resolve=>server.listen(8765,'127.0.0.1',resolve));
 const results=[];
 try{
 for(const [name,type] of [['chromium',chromium],['firefox',firefox]]) {
+  if(process.env.SPATIALCAP_BROWSERS&&!process.env.SPATIALCAP_BROWSERS.split(',').includes(name))continue;
   const executablePath=process.env[name==='chromium'?'SPATIALCAP_CHROMIUM':'SPATIALCAP_FIREFOX'];
-  const browser=await type.launch({headless:true,...(name==='firefox'?{firefoxUserPrefs:{'media.cubeb.backend':'null'}}:{}),...(executablePath?{executablePath}:{})});
+  const browser=await type.launch({headless:true,...(executablePath?{executablePath}:{})});
   try{
     const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
     page.on('pageerror',error=>errors.push(error.message));
@@ -55,7 +56,7 @@ for(const [name,type] of [['chromium',chromium],['firefox',firefox]]) {
     await page.setViewportSize({width:390,height:844});await page.screenshot({path:resolve(output,`${name}-mobile.png`),fullPage:true});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.locator('#panic').click();assert.equal(await page.evaluate(()=>window.spatialcap.snapshot().audioOn),false);
-    assert.deepEqual(errors,[]);results.push({browser:name,version:browser.version(),status:'PASS',checks:'six instruments; six layouts; AudioWorklet start; pointer/keyboard; capture; digest-verified replay; tamper rejection; mobile overflow; panic',audio_backend:name==='firefox'?'headless null sink':'headless muted',physical_audio:'NOT RUN'});
+    assert.deepEqual(errors,[]);results.push({browser:name,version:browser.version(),status:'PASS',checks:'six instruments; six layouts; AudioWorklet start; pointer/keyboard; capture; digest-verified replay; tamper rejection; mobile overflow; panic',audio_backend:process.env.SPATIALCAP_AUDIO_SINK??'host test sink; no acoustic qualification',physical_audio:'NOT RUN'});
     await writeFile(resolve(output,'results.json'),JSON.stringify(results,null,2)+'\n');
   }finally{await browser.close();}
 }

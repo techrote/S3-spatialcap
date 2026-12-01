@@ -56,6 +56,11 @@ for 250 ms releases the master envelope. Panic also clears resonators, orbital
 envelopes and memory playback. These values are software choices, not observed
 sensor latency.
 
+An explicit `stale: true` control report clears persistent state immediately and
+does not refresh the audio heartbeat. Repeated stale reports cannot restart
+Gesture Memory or sustain orbiters. A deliberate, fresh no-hand frame remains a
+different musical event and may leave a decaying tail.
+
 Gesture Memory offers **Record**, **Loop**, **Layer** and **Clear**. The browser
 plays its bounded control tape at a nominal 60-control/s interpretation; it does
 not claim to preserve the original gesture timing. The Python implementation
@@ -205,11 +210,17 @@ then run `node host/web/browser-smoke.mjs`. With no URL argument the runner serv
 the repository on loopback for the test and closes the server afterward. It
 checks six instruments/geometries, AudioWorklet creation after a user click,
 pointer/keyboard input, raw capture, verified replay, hash-tamper rejection,
-mobile overflow and Panic. Firefox uses a headless null audio backend. Optional
+mobile overflow and Panic. A Linux headless runner must provide an audio backend,
+such as a PulseAudio virtual null sink, for Firefox's real-time AudioContext.
+The runner leaves the browser's normal backend selection intact. A virtual sink
+qualifies API execution only. Optional
 `SPATIALCAP_PLAYWRIGHT`, `SPATIALCAP_CHROMIUM` and `SPATIALCAP_FIREFOX` environment
 variables select installed matching test tools. Browser results and screenshots
 are generated under ignored `artifacts/browser-smoke/`; they are software
 qualification evidence only.
+
+`SPATIALCAP_BROWSERS=chromium` or `firefox` limits a diagnostic run to one browser.
+`SPATIALCAP_AUDIO_SINK` can record the runner's configured sink name in its result.
 
 The browser uses the standard
 [Web Audio API](https://www.w3.org/TR/webaudio-1.0/), with a bounded AudioWorklet

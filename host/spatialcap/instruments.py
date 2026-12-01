@@ -7,6 +7,7 @@ No import opens audio devices. Output is stereo float32, conservatively limited.
 from __future__ import annotations
 
 from collections import deque
+from itertools import islice
 import math
 from typing import Iterable, Mapping
 import numpy as np
@@ -92,6 +93,8 @@ class InstrumentEngine:
         if weights.shape != (self.channels,) or not np.isfinite(weights).all() or np.any(weights < 0):
             raise ValueError("instrument requires the configured finite nonnegative channel vector")
         total = float(weights.sum())
+        if not math.isfinite(total):
+            raise ValueError("field vector total exceeds finite numeric range")
         weights = weights / total if total > 0 else np.zeros(self.channels)
         strength = _finite(control.get("strength", 0))
         if strength < 0:
@@ -116,6 +119,12 @@ class InstrumentEngine:
         dt = 0.01 if self.last_t_us is None else min(0.1, (t_us - self.last_t_us) / 1e6)
         gesture = str(control.get("gesture", "idle"))
         # Everything has been validated before mutating DSP state.
+        # A stale report is a fault heartbeat, not a fresh intentional hand exit.
+        # It must not sustain orbiters or trigger trajectory-memory playback.
+        if bool(control.get("stale", False)):
+            self.last_t_us = t_us
+            self.panic()
+            return
         self.target = target
         self.previous_weights = self.weights.copy()
         self.weights = weights
@@ -311,16 +320,24 @@ def render_session(controls: Iterable[Mapping], name="direct-electrode", sample_
     """
     if not math.isfinite(tail_s) or not 0 <= tail_s <= 10:
         raise ValueError("tail must be 0..10 seconds")
-    rows = list(controls)
+    rows = list(islice(controls, 120_001))
     if not rows:
         return np.empty((0, 2), dtype=np.float32)
     if len(rows) > 120_000:
         raise ValueError("control count exceeds offline render bound")
+    origin = rows[0]["t_us"]
+    previous = None
+    for row in rows:
+        timestamp = row.get("t_us")
+        if type(timestamp) is not int or not 0 <= timestamp <= (1 << 63) - 1:
+            raise ValueError("offline controls require bounded integer timestamps")
+        if previous is not None and timestamp <= previous:
+            raise ValueError("offline control timestamps must increase")
+        if timestamp - origin > 600_000_000:
+            raise ValueError("offline render duration exceeds ten minutes")
+        previous = timestamp
     channels = len(rows[0].get("proportions", rows[0].get("signal", [])))
     engine = InstrumentEngine(name, sample_rate, channels, seed)
-    origin = rows[0]["t_us"]
-    if rows[-1]["t_us"] - origin > 600_000_000:
-        raise ValueError("offline render duration exceeds ten minutes")
     result, produced = [], 0
     for index, row in enumerate(rows):
         engine.update(row)
