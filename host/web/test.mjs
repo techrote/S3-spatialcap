@@ -68,3 +68,5 @@ test('Explicit stale heartbeats clear every persistent mode',()=>{
 });
 assert.equal(await sha256('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');checks++;
 console.log(`${checks} browser-core checks passed; no physical audio or sensing claim.`);
+
+await import('./expressive/test.mjs');

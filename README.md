@@ -8,6 +8,10 @@ SpatialCap asks how much expressive information a small array of ordinary self-c
 
 [Mission draft PR](https://github.com/techrote/S3-spatialcap/pull/13) · [Qualification and research report](docs/FIELD-INSTRUMENT-001-FINAL.md) · [Physical campaign](docs/PHYSICAL-CAMPAIGN.md) · [CI runs](https://github.com/techrote/S3-spatialcap/actions/workflows/laboratory.yml)
 
+## EXPRESSIVE-INSTRUMENTS-002
+
+The stacked draft adds six coordinate-free instruments and a separate synthetic FIELD-7 workbench at **http://127.0.0.1:8765/expressive/** after starting the server below. See [the expressive instrument guide](docs/EXPRESSIVE-INSTRUMENTS-002.md). The predecessor and physical gates remain intact.
+
 ## Play the host laboratory
 
 Use Python 3.11 or newer from a checkout of this branch:

@@ -56,7 +56,22 @@ for(const [name,type] of [['chromium',chromium],['firefox',firefox]]) {
     await page.setViewportSize({width:390,height:844});await page.screenshot({path:resolve(output,`${name}-mobile.png`),fullPage:true});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.locator('#panic').click();assert.equal(await page.evaluate(()=>window.spatialcap.snapshot().audioOn),false);
-    assert.deepEqual(errors,[]);results.push({browser:name,version:browser.version(),status:'PASS',checks:'six instruments; six layouts; AudioWorklet start; pointer/keyboard; capture; digest-verified replay; tamper rejection; mobile overflow; panic',audio_backend:process.env.SPATIALCAP_AUDIO_SINK??'host test sink; no acoustic qualification',physical_audio:'NOT RUN'});
+    await page.setViewportSize({width:1440,height:1000});
+    await page.goto(new URL('expressive/',url).href);
+    await page.waitForFunction(()=>window.spatialcapExpressive?.snapshot().active);
+    await page.locator('#enable').click();
+    await page.waitForFunction(()=>window.spatialcapExpressive.snapshot().audioOn&&window.spatialcapExpressive.snapshot().peak>.0005,{},{timeout:12000});
+    for(const mode of ['field-choir','spatial-resonator','phase-field','gesture-loom','electrode-organism','field-granular']){
+      await page.selectOption('#mode',mode);assert.equal(await page.evaluate(()=>window.spatialcapExpressive.snapshot().mode),mode);
+    }
+    await page.selectOption('#mapping','centroid');await page.selectOption('#preset','dual');await page.selectOption('#missing','2');
+    await page.locator('#record').click();await page.waitForFunction(()=>window.spatialcapExpressive.snapshot().captured>=12);await page.locator('#record').click();
+    const expressWav=page.waitForEvent('download');await page.locator('#wav').click();await (await expressWav).saveAs(resolve(output,name+'-expressive.wav'));
+    await page.locator('#replay').click();await page.waitForFunction(()=>!window.spatialcapExpressive.snapshot().replaying);
+    await page.screenshot({path:resolve(output,name+'-expressive.png'),fullPage:true});
+    await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('#panic').click();assert.equal(await page.evaluate(()=>window.spatialcapExpressive.snapshot().audioOn),false);
+    assert.deepEqual(errors,[]);results.push({browser:name,version:browser.version(),status:'PASS',checks:'six instruments; six layouts; AudioWorklet start; pointer/keyboard; capture; digest-verified replay; tamper rejection; mobile overflow; panic; expressive AudioWorklet peak; six new modes; field capture/replay; WAV download',audio_backend:process.env.SPATIALCAP_AUDIO_SINK??'host test sink; no acoustic qualification',physical_audio:'NOT RUN'});
     await writeFile(resolve(output,'results.json'),JSON.stringify(results,null,2)+'\n');
   }finally{await browser.close();}
 }
