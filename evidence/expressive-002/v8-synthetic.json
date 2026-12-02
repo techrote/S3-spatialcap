@@ -1,0 +1,53 @@
+{
+  "evidence_class": "synthetic-V8",
+  "sampleRate": 8000,
+  "frames": 480,
+  "checks": [
+    "empty field",
+    "missing electrode centroid exclusion",
+    "invalid frame",
+    "determinism 6 modes",
+    "mapping differential 6 modes",
+    "distinct waveform pairs",
+    "panic silence",
+    "timestamp gap clears memory"
+  ],
+  "stats": [
+    {
+      "mode": "field-choir",
+      "peak": 0.07485084235668182,
+      "rms": 0.021363050374718473,
+      "mappingRms": 0.030853939783881932
+    },
+    {
+      "mode": "spatial-resonator",
+      "peak": 0.03650958836078644,
+      "rms": 0.0024487964876452393,
+      "mappingRms": 0.002952476175724417
+    },
+    {
+      "mode": "phase-field",
+      "peak": 0.143942728638649,
+      "rms": 0.041683624210217686,
+      "mappingRms": 0.07997251109008037
+    },
+    {
+      "mode": "gesture-loom",
+      "peak": 0.1516370177268982,
+      "rms": 0.04407188608004015,
+      "mappingRms": 0.04979083888414647
+    },
+    {
+      "mode": "electrode-organism",
+      "peak": 0.15934893488883972,
+      "rms": 0.018603201596846593,
+      "mappingRms": 0.023209408755462863
+    },
+    {
+      "mode": "field-granular",
+      "peak": 0.05568908527493477,
+      "rms": 0.009423430593748044,
+      "mappingRms": 0.011628689456221497
+    }
+  ]
+}
