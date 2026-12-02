@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import platform
 import sys
+import subprocess
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "host"))
 from spatialcap.cli import make_synthetic_session, render_audio, render_midi, replay_session, revision
@@ -40,4 +41,8 @@ def qualify(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
-    qualify(parser.parse_args().out)
+    args = parser.parse_args()
+    qualify(args.out)
+    if __import__("os").environ.get("CI") == "true":
+        package = Path(args.out).parent / "SpatialCap-Expressive-Instruments-002.zip"
+        subprocess.run([sys.executable, str(Path(__file__).with_name("package_expressive.py")), "--out", str(package), "--predecessor", args.out], check=True)

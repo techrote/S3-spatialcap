@@ -22,3 +22,7 @@ Control-rate and audio-rate state are separated; fixed seven-voice arrays, fixed
 Run node host/web/expressive/test.mjs from the repository root. The gallery generator creates 12 24-kHz stereo PCM WAVs from the same two-source fixture: each instrument with vector and centroid proxy mappings. Its JSON records exact source, hashes, headroom, RMS and matched fault comparisons. The original note-oriented modes retain MIDI examples; these continuous engines have no new MIDI export because there is no unambiguous note identity. The offline browser workbench is not a hardware acquisition client.
 
 Physical S3 sensing, grounding, range, accuracy, two-hand separation, latency, USB timing, acoustic output and listening remain NOT RUN. No flashing. No mainline merge. See the predecessor physical campaign and inference audit. 
+
+## Packaging and embedded candidate
+
+The existing host qualification invokes tools/package_expressive.py in CI, yielding SpatialCap-Expressive-Instruments-002.zip alongside the predecessor witness. Package generation verifies each file hash after extraction and runs both original and new browser-core checks from the extracted tree. Native Phase Field is a C99 float numerical specimen; on Linux the package builds a native host witness, renders the same field trace and compares PCM with the browser reference. Windows native compiler and ESP32-S3 target cross-build are not assumed. No SDK or board assignment changes.
